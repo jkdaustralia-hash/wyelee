@@ -1270,14 +1270,15 @@ async function viewUsers() {
     </div>
     <p class="help" style="margin:-10px 0 16px">${t('users.help')}</p>
     <div class="panel"><table><thead><tr>
-      <th>${t('users.th.user')}</th><th>${t('users.th.email')}</th><th>${t('users.th.role')}</th><th>${t('users.th.lang')}</th><th>${t('users.th.status')}</th>${admin ? '<th></th>' : ''}
+      <th>${t('users.th.user')}</th><th>${t('users.th.email')}</th><th>${t('users.th.role')}</th><th>${t('users.th.lang')}</th><th title="${esc(t('users.alertsOn'))}">${t('users.th.alerts')}</th><th>${t('users.th.status')}</th>${admin ? '<th></th>' : ''}
     </tr></thead><tbody>
     ${state.users.map((u) => `<tr>
-      <td><div style="display:flex;align-items:center;gap:10px"><span class="avatar" style="width:30px;height:30px;font-size:.72rem">${initials(u.name)}</span><span class="lead-nm" style="font-size:.92rem">${esc(u.name)}</span></div></td>
+      <td><div style="display:flex;align-items:center;gap:10px"><span class="avatar" style="width:30px;height:30px;font-size:.72rem">${initials(u.name)}</span><span class="lead-nm" style="font-size:.92rem;white-space:nowrap">${esc(u.name)}</span></div></td>
       <td>${esc(u.email)}</td>
       <td><span class="status-pill ${u.role === 'admin' ? 'st-ganado' : 'st-nuevo'}">${roleLabel(u.role)}</span></td>
       <td>${LANGS.includes(u.lang) ? `<span class="lang-tag" lang="${u.lang}" title="${esc(t('lang.name.' + u.lang))}">${u.lang.toUpperCase()}</span>` : '<span style="color:var(--mute)">—</span>'}</td>
-      <td>${u.active ? `<span style="color:var(--green-text);font-weight:700">● ${t('common.active')}</span>` : `<span style="color:var(--mute)">○ ${t('common.inactive')}</span>`}</td>
+      <td style="white-space:nowrap">${u.notify_leads === 0 ? `<span style="color:var(--mute)" title="${esc(t('users.alertsOff'))}">—</span>` : `<span style="color:var(--green-text);font-weight:700" title="${esc(t('users.alertsOn'))}">✓ ${t('users.alertsYes')}</span>`}</td>
+      <td style="white-space:nowrap">${u.active ? `<span style="color:var(--green-text);font-weight:700">● ${t('common.active')}</span>` : `<span style="color:var(--mute)">○ ${t('common.inactive')}</span>`}</td>
       ${admin ? `<td style="text-align:right;white-space:nowrap">
         ${u.id !== state.me.id && u.active ? `<button class="btn btn-ghost btn-sm" data-imp="${u.id}">${t('users.impersonate')}</button>` : ''}
         <button class="btn btn-ghost btn-sm" data-edit="${u.id}">${t('common.edit')}</button>
@@ -1311,13 +1312,14 @@ function openNewUser() {
       <div class="field"><label>${t('field.lang')}</label><select id="u-lang">${langOptions('en')}</select></div>
     </div>
     <p class="field-help" style="margin:-6px 0 4px">${t('users.langHelp')}</p>
+    <div class="field checks" style="margin-top:10px"><label><input type="checkbox" id="u-notify" checked> ${t('field.notifyLeads')}</label></div>
     <div class="modal-foot">
       <button class="btn btn-ghost btn-sm" id="u-cancel">${t('common.cancel')}</button>
       <button class="btn btn-primary btn-sm" id="u-ok">${t('common.create')}</button>
     </div>`);
   $('#u-cancel').addEventListener('click', closeModal);
   $('#u-ok').addEventListener('click', async () => {
-    const body = { name: $('#u-name').value.trim(), email: $('#u-email').value.trim(), role: $('#u-role').value, lang: $('#u-lang').value };
+    const body = { name: $('#u-name').value.trim(), email: $('#u-email').value.trim(), role: $('#u-role').value, lang: $('#u-lang').value, notify_leads: $('#u-notify').checked ? 1 : 0 };
     if (!body.name || !body.email) { toast(t('users.needNameEmail'), 'err'); return; }
     try { await api('POST', '/api/users', body); closeModal(); viewUsers(); toast(t('users.created')); }
     catch (e) { if (e.message !== 'unauth') toast(e.code === 'email_taken' || /exist/i.test(e.message) ? t('users.emailExists') : t('common.errCreate'), 'err'); }
@@ -1340,13 +1342,14 @@ function openEditUser(u) {
       <option value="1" ${u.active ? 'selected' : ''}>${t('common.active')}</option>
       <option value="0" ${!u.active ? 'selected' : ''}>${t('common.inactive')}</option>
     </select></div>
+    <div class="field checks"><label><input type="checkbox" id="u-notify" ${u.notify_leads === 0 ? '' : 'checked'}> ${t('field.notifyLeads')}</label></div>
     <div class="modal-foot">
       <button class="btn btn-ghost btn-sm" id="u-cancel">${t('common.cancel')}</button>
       <button class="btn btn-primary btn-sm" id="u-ok">${t('common.saveChanges')}</button>
     </div>`);
   $('#u-cancel').addEventListener('click', closeModal);
   $('#u-ok').addEventListener('click', async () => {
-    const body = { name: $('#u-name').value.trim(), email: $('#u-email').value.trim(), role: $('#u-role').value, active: Number($('#u-active').value), lang: $('#u-lang').value };
+    const body = { name: $('#u-name').value.trim(), email: $('#u-email').value.trim(), role: $('#u-role').value, active: Number($('#u-active').value), lang: $('#u-lang').value, notify_leads: $('#u-notify').checked ? 1 : 0 };
     if (!body.name || !body.email) { toast(t('users.needNameEmail'), 'err'); return; }
     try {
       await api('PATCH', `/api/users/${u.id}`, body); closeModal();
