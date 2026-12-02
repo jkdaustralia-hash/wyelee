@@ -30,8 +30,8 @@ const srcShort = (s) => (s ? tk('sourceShort', s, s) : '');  // etiqueta corta p
 const ROLES = ['admin', 'comercial'];
 const SLA_HOURS = 24;            // promesa del sitio: cotización en 24 h
 const DEFAULT_WA = '61432470313'; // número del negocio (settings.whatsapp_number)
-const ADMIN_VIEWS = ['users', 'redirects', 'integrations'];
-const VIEWS = ['kanban', 'leads', 'tasks', 'stats', 'users', 'redirects', 'integrations'];
+const ADMIN_VIEWS = ['users', 'redirects', 'integrations', 'automations'];
+const VIEWS = ['kanban', 'leads', 'tasks', 'stats', 'users', 'redirects', 'integrations', 'automations'];
 const SNIPPET_POSITIONS = { head: 1, body_start: 1, body_end: 1 }; // claves válidas; la etiqueta es t('snip.pos.<clave>')
 const snipPosLabel = (k) => tk('snip.pos', k, k);
 
@@ -51,6 +51,9 @@ const ICON = {
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
   redirect: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>',
   integrations: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v5"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/><path d="m3 6 9 6 9-6"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M18.5 16v1.6l1 .9"/></svg>',
+  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>',
   out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>',
   eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>',
@@ -143,13 +146,13 @@ async function api(method, path, body) {
   if (res.status === 401) { state.me = null; stopPolling(); renderLogin(); throw new Error('unauth'); }
   const data = (res.headers.get('content-type') || '').includes('json') ? await res.json() : null;
   // El servidor responde { error: texto ya en el idioma del panel, code: clave estable } → se reconoce por code
-  if (!res.ok) { const err = new Error((data && data.error) || res.statusText); err.code = (data && data.code) || ''; throw err; }
+  if (!res.ok) { const err = new Error((data && data.error) || res.statusText); err.code = (data && data.code) || ''; err.data = data; throw err; }
   return data;
 }
 let toastT;
-function toast(msg, type = 'ok') {
+function toast(msg, type = 'ok', ms = 2600) {
   const el = $('#toast'); el.textContent = msg; el.className = `toast show ${type}`;
-  clearTimeout(toastT); toastT = setTimeout(() => (el.className = 'toast'), 2600);
+  clearTimeout(toastT); toastT = setTimeout(() => (el.className = 'toast'), ms);
 }
 
 // ============================================================
@@ -247,6 +250,7 @@ function renderApp() {
     ['users', t('nav.users'), ICON.users],
     ['redirects', t('nav.redirects'), ICON.redirect],
     ['integrations', t('nav.integrations'), ICON.integrations],
+    ['automations', t('nav.automations'), ICON.mail],
   ].filter(([k]) => isAdmin() || !ADMIN_VIEWS.includes(k));
   // Bloquea el acceso directo del comercial a vistas restringidas (y corrige el hash para que Atrás/F5 no vuelvan a intentarlo)
   if (!isAdmin() && ADMIN_VIEWS.includes(state.view)) {
@@ -303,7 +307,7 @@ function renderApp() {
 
   $('#badge-leads').textContent = state.leads.length || '';
   paintTaskBadge();
-  const views = { kanban: viewKanban, leads: viewLeads, tasks: viewTasks, stats: viewStats, users: viewUsers, redirects: viewRedirects, integrations: viewIntegrations, leadDetail: () => viewLeadDetail(state.detailId) };
+  const views = { kanban: viewKanban, leads: viewLeads, tasks: viewTasks, stats: viewStats, users: viewUsers, redirects: viewRedirects, integrations: viewIntegrations, automations: viewAutomations, leadDetail: () => viewLeadDetail(state.detailId) };
   (views[state.view] || viewKanban)();
 }
 
@@ -704,6 +708,8 @@ async function viewLeadDetail(id) {
           ${lead.quoted_at ? `<p class="help" style="margin-top:10px">${t('detail.quotedOn', { d: fmtDateTime(lead.quoted_at) })}</p>` : ''}
         </div>
 
+        ${lead.followup && typeof lead.followup === 'object' ? `<div class="card-box fu-lcard" id="fu-card">${followupCardHTML(lead)}</div>` : ''}
+
         <div class="card-box">
           <div class="section-t">${t('detail.qaT')}</div>
           <div class="field"><label>${t('detail.qaTpl')}</label>
@@ -816,6 +822,35 @@ async function viewLeadDetail(id) {
   };
   $('#note-btn').addEventListener('click', addNote);
   $('#note').addEventListener('keydown', (e) => { if (e.key === 'Enter') addNote(); });
+
+  // ----- correo de seguimiento: «No enviar a este cliente» (comercial + admin) -----
+  const fuCard = $('#fu-card');
+  if (fuCard) fuCard.addEventListener('change', async (e) => {
+    const cb = e.target.closest('#fu-off'); if (!cb) return;
+    const off = cb.checked;
+    const wasScheduled = !!(lead.followup && lead.followup.status === 'scheduled');
+    const prevJob = (lead.followup && lead.followup.job_id) || null;
+    cb.disabled = true;
+    try {
+      const r = await api('PATCH', `/api/leads/${id}/followup`, { off });
+      const nf = (r && r.followup) || {};
+      // Con «De inmediato», reactivarlo en un lead en Cotizado lo envía en ese momento (trabajo nuevo: otro job_id)
+      const newJob = !!nf.job_id && nf.job_id !== prevJob;
+      toast(off ? (wasScheduled ? t('fuLead.offOnCancel') : t('fuLead.offOn'))
+        : (nf.status === 'scheduled' && !wasScheduled ? t('fuLead.offOffScheduled', { d: fmtDateTime(nf.scheduled_at) })
+          : newJob && nf.status === 'sent' ? t('fuLead.offOffSent')
+            : newJob && nf.status === 'skipped' ? t('fuLead.offOffLocal') : t('fuLead.offOff')), 'ok', 3500);
+      try {
+        const fresh = await api('GET', `/api/leads/${id}`);
+        lead.followup = fresh.followup; lead.events = fresh.events;
+        const c = $('#fu-card'); if (c && fresh.followup) c.innerHTML = followupCardHTML(fresh);
+        const tl = $('#timeline'); if (tl) tl.innerHTML = timelineHTML(lead);
+      } catch (err) { if (lead.followup) { lead.followup.off = off; const c = $('#fu-card'); if (c) c.innerHTML = followupCardHTML(lead); } }
+    } catch (err) {
+      cb.checked = !off; cb.disabled = false;
+      if (err.message !== 'unauth') toast(err.code && err.code !== 'server_error' ? err.message : t('common.errUpdate'), 'err');
+    }
+  });
 
   // ----- tareas del lead (delegación: la tarjeta se repinta tras cada cambio) -----
   const tasksCard = $('#tasks-card');
@@ -1029,6 +1064,7 @@ function eventHTML(ev) {
   else if (ev.type === 'task') txt = `⏰ ${esc(ev.note || t('tl.taskCreated'))}`;
   else if (ev.type === 'task_done') txt = `✓ ${esc(ev.note || t('tl.taskDone'))}`;
   else if (ev.type === 'spam') txt = esc(ev.note || t('tl.spamChange'));
+  else if (ev.type === 'followup') txt = `✉ ${esc(ev.note || t('tl.followup'))}`;
   else txt = esc(ev.note || ev.type);
   return `<div class="tl ${esc(cls)}"><span class="dot"></span><div class="body"><div class="t">${txt}</div><div class="d">${fmtDateTime(ev.created_at)}${ev.user_name ? ' · ' + esc(ev.user_name) : ''}</div></div></div>`;
 }
@@ -1714,6 +1750,723 @@ function openSnippetModal(sn, onSave) {
 }
 
 // ============================================================
+//  CORREOS AUTOMÁTICOS (solo admin) — seguimiento «FREE package removal»
+//  La configuración vive en el servidor (settings.followup_config). El panel edita un borrador local
+//  (fu.draft), pide la vista previa al servidor con ese borrador y guarda con PUT. El interruptor
+//  general se aplica al instante (PUT { enabled }). Todo lo que ve el cliente final va en inglés.
+// ============================================================
+const FU_WAITS = [0, 2, 24, 48];
+const FU_DAYS = [1, 2, 3, 4, 5, 6, 7];
+const FU_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+const FU_PLACEHOLDERS = ['first_name', 'deadline', 'service', 'suburb', 'phone'];
+// Grupos de textos del correo — título t('fu.g.<grupo>'), etiqueta de cada campo t('fu.t.<clave>')
+const FU_TEXT_GROUPS = [
+  ['subject', ['subject', 'preheader']],
+  ['header', ['kicker', 'headline', 'intro', 'intro2']],
+  ['offer', ['offer_label', 'offer_title', 'offer_body']],
+  ['cta', ['button', 'tweak']],
+  ['steps', ['next_title', 'step1_title', 'step1_text', 'step2_title', 'step2_text', 'step3_title', 'step3_text']],
+  ['signoff', ['signoff']],
+  ['fine', ['fine_print']],
+  ['footer', ['footer_tagline', 'footer_cities']],
+];
+const FU_TEXT_KEYS = FU_TEXT_GROUPS.flatMap(([, keys]) => keys);
+const FU_LONG = ['intro', 'offer_body', 'tweak', 'fine_print'];   // textarea (el servidor respeta sus saltos de línea)
+const fuMax = (k) => (k === 'subject' ? 120 : 400);
+// Remitente: [clave, maxlength, tipo] — mismos topes que valida el servidor (nombres 80, teléfono 30)
+const FU_SENDER = [['from_name', 80, 'text'], ['reply_to', 160, 'email'], ['sender_name', 80, 'text'], ['sender_title', 80, 'text'], ['phone', 30, 'tel']];
+const FU_BRACE_RE = /\{[^{}]*\}/g;   // igual que el servidor: cualquier {…} que no sea un marcador válido se rechaza al guardar
+const FU_JOB_STATUSES = ['scheduled', 'sent', 'cancelled', 'failed', 'skipped'];
+const FU_JOB_FILTERS = ['all', 'scheduled', 'sent', 'confirmed', 'cancelled', 'failed', 'skipped'];
+// Lienzo de la vista previa: ancho real del cliente de correo; el alto cubre el correo entero con los textos originales
+// (medido: 1872 px a 660 y 2384 px a 375) más margen. La vista hace scroll fuera del iframe, así al refrescar el HTML no se
+// pierde la posición. Si el ancho disponible es menor, se escala.
+const FU_FRAME = { desktop: { w: 660, h: 1980 }, mobile: { w: 375, h: 2500 } };
+// Altura (px del lienzo) de cada parte del correo: la vista previa acompaña al grupo de campos que se edita
+const FU_GROUP_Y = {
+  desktop: { subject: 0, header: 130, when: 520, offer: 520, cta: 1010, steps: 1170, sender: 1370, signoff: 1370, fine: 1560, footer: 1650 },
+  mobile: { subject: 0, header: 140, when: 575, offer: 575, cta: 1230, steps: 1390, sender: 1805, signoff: 1805, fine: 2020, footer: 2145 },
+};
+const fu = {
+  saved: null, draft: null, defaults: null, resend: false, logoUrl: '', mailFrom: '', stats: {},
+  jobs: null, optouts: null, jobFilter: 'all', device: 'desktop', deviceChosen: false, previewLead: '',
+  prevSeq: 0, prevT: null, preview: null, focus: null, ro: null, rulesOpen: false,
+};
+const fuClone = (o) => JSON.parse(JSON.stringify(o));
+const FU_EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
+
+// Config normalizada (misma forma que el contrato): números dentro de sus listas, textos como string
+function fuNorm(c, d) {
+  c = c && typeof c === 'object' ? c : {};
+  d = d && typeof d === 'object' ? d : {};
+  const dt = d.texts && typeof d.texts === 'object' ? d.texts : {};
+  const src = c.texts && typeof c.texts === 'object' ? c.texts : {};
+  const texts = {};
+  FU_TEXT_KEYS.forEach((k) => { texts[k] = String(src[k] != null ? src[k] : (dt[k] != null ? dt[k] : '')); });
+  const pick = (v, def, list) => { const n = Number(v); return list.includes(n) ? n : def; };
+  const s = (k) => String(c[k] != null ? c[k] : (d[k] != null ? d[k] : ''));
+  return {
+    enabled: c.enabled === true || c.enabled === 1 || c.enabled === '1',
+    wait_hours: pick(c.wait_hours, pick(d.wait_hours, 24, FU_WAITS), FU_WAITS),
+    deadline_days: pick(c.deadline_days, pick(d.deadline_days, 2, FU_DAYS), FU_DAYS),
+    deadline_hour: pick(c.deadline_hour, pick(d.deadline_hour, 17, FU_HOURS), FU_HOURS),
+    from_name: s('from_name'), reply_to: s('reply_to'), phone: s('phone'), sender_name: s('sender_name'), sender_title: s('sender_title'),
+    texts,
+  };
+}
+const fuCmp = (c) => JSON.stringify(Object.assign({}, c, { enabled: null }));
+const fuDirty = () => !!(fu.draft && fu.saved && fuCmp(fu.draft) !== fuCmp(fu.saved));
+// Cuerpo para PUT / preview / test (sin `enabled`: el interruptor se guarda aparte)
+function fuPayload(c) {
+  const texts = {};
+  FU_TEXT_KEYS.forEach((k) => { texts[k] = String(c.texts[k] || '').trim(); });
+  return {
+    wait_hours: c.wait_hours, deadline_days: c.deadline_days, deadline_hour: c.deadline_hour,
+    from_name: c.from_name.trim(), reply_to: c.reply_to.trim(), phone: c.phone.trim(),
+    sender_name: c.sender_name.trim(), sender_title: c.sender_title.trim(), texts,
+  };
+}
+// Respuesta de GET/PUT → estado. keepDraft: conserva el borrador si tiene cambios sin guardar.
+function fuApply(r, keepDraft) {
+  r = r || {};
+  const dirty = keepDraft && fuDirty();
+  fu.defaults = fuNorm(r.defaults || r.config || {}, null);
+  fu.saved = fuNorm(r.config || {}, fu.defaults);
+  if (dirty) fu.draft.enabled = fu.saved.enabled; else fu.draft = fuClone(fu.saved);
+  fu.resend = !!r.resendConfigured;
+  fu.logoUrl = r.logoUrl || '';
+  fu.mailFrom = typeof r.mailFrom === 'string' ? r.mailFrom : '';
+  fu.stats = r.stats && typeof r.stats === 'object' ? r.stats : {};
+}
+// La vista previa nunca navega: los <a> pierden el href (así no se confirma ni se da de baja a nadie por error
+// desde el panel, ni intenta abrir ventanas que el sandbox bloquea). El resto del HTML queda intacto.
+const fuInert = (html) => String(html || '').replace(/<a\b([^>]*?)\shref\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '<a$1 data-href=$2');
+const fuWaitLabel = (h) => (h ? t('fu.waitH', { h }) : t('fu.wait0'));
+const fuHourLabel = (h) => `${pad(h)}:00`;
+const fuCancelReason = (r) => {
+  const s = String(r || '').trim(); const low = s.toLowerCase();
+  if (!s) return '';
+  if (/disabl|paus|desactiv|automation/.test(low)) return t('fu.cr.disabled');
+  if (/opt|unsub|baja/.test(low)) return t('fu.cr.optout');
+  if (/spam/.test(low)) return t('fu.cr.spam');
+  if (/delet|elimin|borr/.test(low)) return t('fu.cr.deleted');
+  const st = STATUSES.find((x) => low.includes(x));
+  if (st) return t('fu.cr.status', { s: statusLabel(st) });
+  if (/off|no.?enviar|do.?not/.test(low)) return t('fu.cr.off');
+  return s;
+};
+const fuErrLabel = (e) => (/RESEND_API_KEY/i.test(String(e || '')) ? t('fu.why.local') : String(e || ''));
+
+// ----- ejemplo de «Cuándo se envía»: un lead pasa a Cotizado hoy a las 15:00, hora de Adelaide -----
+// Se calcula con «hora de pared» (fechas UTC que representan la hora local de Adelaide), igual que el correo.
+function fuExample(c) {
+  let y, m, d;
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Adelaide', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const g = (ty) => Number((parts.find((x) => x.type === ty) || {}).value);
+    y = g('year'); m = g('month'); d = g('day');
+    if (!y || !m || !d) throw new Error('tz');
+  } catch (e) { const n = new Date(); y = n.getFullYear(); m = n.getMonth() + 1; d = n.getDate(); }
+  const today = Date.UTC(y, m - 1, d);
+  const quoted = today + 15 * 36e5;
+  const send = quoted + c.wait_hours * 36e5;
+  const s = new Date(send);
+  const deadline = Date.UTC(s.getUTCFullYear(), s.getUTCMonth(), s.getUTCDate() + c.deadline_days, c.deadline_hour);
+  return { today, quoted, send, deadline };
+}
+// Fecha límite tal como sale en el correo: «Wed 25 Nov, 5pm»
+function fuEmailDate(ms) {
+  const x = new Date(ms); const h = x.getUTCHours();
+  const wd = x.toLocaleDateString('en-AU', { weekday: 'short', timeZone: 'UTC' }).replace(/\.$/, '');
+  const mo = x.toLocaleDateString('en-AU', { month: 'short', timeZone: 'UTC' }).replace(/\.$/, '');
+  return `${wd} ${x.getUTCDate()} ${mo}, ${h % 12 || 12}${h < 12 ? 'am' : 'pm'}`;
+}
+function fuAt(ms, today) {
+  const x = new Date(ms);
+  const hm = `${pad(x.getUTCHours())}:${pad(x.getUTCMinutes())}`;
+  const dd = Math.round((Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate()) - today) / 864e5);
+  if (dd === 0) return t('fu.at.today', { hm });
+  if (dd === 1) return t('fu.at.tomorrow', { hm });
+  const dl = x.toLocaleDateString(dateLocale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(/\./g, '').replace(',', '');
+  return t('fu.at.date', { d: dl, hm });
+}
+
+async function viewAutomations() {
+  const v = $('#view');
+  v.innerHTML = `<div class="empty">${t('common.loading')}</div>`;
+  let r;
+  try { r = await api('GET', '/api/automations/followup'); }
+  catch (e) {
+    if (e.message === 'unauth') return;
+    if (state.view === 'automations') v.innerHTML = `<div class="empty"><div class="big">${e.code === 'forbidden' || e.code === 'admin_only' ? t('common.restricted') : t('fu.errLoadBig')}</div>${t('fu.errLoad')}</div>`;
+    return;
+  }
+  if (state.view !== 'automations' || !$('#view')) return;   // se cambió de vista mientras cargaba
+  fuApply(r, true);
+  if (fu.previewLead && !state.leads.some((l) => String(l.id) === String(fu.previewLead))) fu.previewLead = '';
+  if (!fu.deviceChosen) fu.device = window.innerWidth < 700 ? 'mobile' : 'desktop';   // en el móvil, la vista móvil (legible)
+  v.innerHTML = fuViewHTML();
+  fuFillForm();
+  paintFuStatus(); paintFuExample(); paintFuDirty(); paintFuInbox();
+  wireAutomations(v);
+  if (fu.ro) fu.ro.disconnect();
+  if ('ResizeObserver' in window) { fu.ro = new ResizeObserver(() => fuLayoutFrame()); fu.ro.observe($('#fu-stage')); }
+  fuLayoutFrame();
+  if (fu.preview) paintFuFrame();
+  fuPreviewNow();
+  loadFuJobs();
+  loadFuOptouts();
+}
+
+function fuViewHTML() {
+  const sel = (id, key, opts, label) => `<select id="${id}" data-fu="${key}"${label ? ` aria-label="${esc(label)}"` : ''}>${opts}</select>`;
+  return `
+    <div class="topbar">
+      <div><span class="ey">${t('fu.ey')}</span><h1>${t('fu.h1')}</h1></div>
+    </div>
+    <p class="help fu-intro">${t('fu.help')}</p>
+    <div class="fu-grid">
+      <div class="fu-main">
+        <div class="card-box fu-status" id="fu-status"></div>
+
+        <div class="card-box" data-group="when">
+          <div class="section-t">${t('fu.whenT')}</div>
+          <div class="fu-when">
+            <div class="field"><label for="fu-wait">${t('fu.wait')}</label>
+              ${sel('fu-wait', 'wait_hours', FU_WAITS.map((h) => `<option value="${h}">${esc(fuWaitLabel(h))}</option>`).join(''))}</div>
+            <div class="field"><label for="fu-days">${t('fu.deadline')}</label>
+              <div class="fu-pair">
+                ${sel('fu-days', 'deadline_days', FU_DAYS.map((n) => `<option value="${n}">${esc(t('fu.days', { n }))}</option>`).join(''))}
+                ${sel('fu-hour', 'deadline_hour', FU_HOURS.map((h) => `<option value="${h}">${esc(t('fu.hourOpt', { h: fuHourLabel(h) }))}</option>`).join(''), t('fu.hourAria'))}
+              </div></div>
+          </div>
+          <div class="fu-example" id="fu-example" aria-live="polite"></div>
+        </div>
+
+        <div class="card-box" data-group="sender">
+          <div class="section-t">${t('fu.senderT')}</div>
+          <div class="fu-sender">
+            ${FU_SENDER.map(([k, max, type]) => `
+              <div class="field"><label for="fu-s-${k}">${t('fu.f.' + k)}</label>
+                <input id="fu-s-${k}" data-fu="${k}" type="${type === 'email' ? 'email' : type === 'tel' ? 'tel' : 'text'}" maxlength="${max}" autocomplete="off" spellcheck="false">
+                <div class="field-help">${t('fu.h.' + k)}</div></div>`).join('')}
+          </div>
+        </div>
+
+        <div class="card-box fu-texts">
+          <div class="section-t">${t('fu.textsT')}</div>
+          <p class="help">${t('fu.textsHelp')}</p>
+          <div class="fu-ph" id="fu-ph">
+            ${FU_PLACEHOLDERS.map((p) => `<button type="button" class="fu-ph-chip" data-ph="${p}" title="${esc(t('fu.ph.' + p))}">{${p}}</button>`).join('')}
+            <span class="help">${t('fu.phHint')}</span>
+          </div>
+          ${FU_TEXT_GROUPS.map(([g, keys]) => `
+            <section class="fu-group" data-group="${g}">
+              <div class="fu-group-h"><h3>${t('fu.g.' + g)}</h3><button type="button" class="btn btn-ghost btn-sm" data-restore="${g}">${t('fu.restore')}</button></div>
+              ${keys.map(fuFieldHTML).join('')}
+            </section>`).join('')}
+        </div>
+
+        <div class="fu-savebar" id="fu-savebar">
+          <button type="button" class="btn btn-primary" id="fu-save">${t('common.saveChanges')}</button>
+          <span class="fu-dirty" id="fu-dirty" aria-live="polite"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="fu-discard">${t('fu.discard')}</button>
+          <button type="button" class="btn btn-ghost btn-sm fu-test" id="fu-test" aria-label="${esc(t('fu.test'))}" title="${esc(t('fu.testTitle', { email: (state.me && state.me.email) || '' }))}">${ICON.send}<span>${t('fu.test')}</span></button>
+        </div>
+      </div>
+
+      <aside class="fu-side" aria-label="${esc(t('fu.previewT'))}">
+        <div class="fu-mail">
+          <div class="fu-inbox" id="fu-inbox"></div>
+          <div class="fu-tools">
+            <div class="seg" id="fu-device" role="group" aria-label="${esc(t('fu.deviceAria'))}">
+              <button type="button" data-dev="desktop" class="${fu.device === 'desktop' ? 'active' : ''}" aria-pressed="${fu.device === 'desktop'}">${t('fu.desktop')}</button>
+              <button type="button" data-dev="mobile" class="${fu.device === 'mobile' ? 'active' : ''}" aria-pressed="${fu.device === 'mobile'}">${t('fu.mobile')}</button>
+            </div>
+            <label class="fu-with" for="fu-lead"><span>${t('fu.previewWith')}</span><select class="sel" id="fu-lead">${fuLeadOptions()}</select></label>
+          </div>
+          <div class="fu-perr" id="fu-perr" role="alert" hidden></div>
+          <div class="fu-stage ${fu.device}" id="fu-stage"><div class="fu-scaler" id="fu-scaler"><iframe id="fu-frame" sandbox="" referrerpolicy="no-referrer" title="${esc(t('fu.frameTitle'))}"></iframe></div></div>
+          <p class="fu-note">${t('fu.linksOff')}</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="card-box fu-hist">
+      <div class="section-t">${t('fu.histT')} <span class="cnt" id="fu-jobs-n"></span><button type="button" class="btn btn-ghost btn-sm right" id="fu-jobs-refresh">${t('fu.refresh')}</button></div>
+      <div class="filters fu-jfilters" id="fu-jfilters"></div>
+      <div id="fu-jobs"><div class="empty">${t('common.loading')}</div></div>
+      <p class="help fu-hist-note">${t('fu.histNote')}</p>
+    </div>
+
+    <div class="card-box fu-opt">
+      <div class="section-t">${t('fu.optT')} <span class="cnt" id="fu-opt-n"></span></div>
+      <p class="help" style="margin:-4px 0 12px">${t('fu.optHelp')}</p>
+      <div id="fu-optouts"><div class="empty">${t('common.loading')}</div></div>
+    </div>`;
+}
+
+function fuFieldHTML(k) {
+  const attrs = `id="fu-t-${k}" data-fu="texts.${k}" maxlength="${fuMax(k)}" spellcheck="true" lang="en"`;
+  return `<div class="field fu-field">
+    <label for="fu-t-${k}"><span>${t('fu.t.' + k)}</span><span class="fu-cc" data-cc="${k}"></span></label>
+    ${FU_LONG.includes(k) ? `<textarea ${attrs} rows="3"></textarea>` : `<input ${attrs} autocomplete="off">`}
+    <div class="fu-warn" data-warn="${k}" hidden></div>
+  </div>`;
+}
+
+// Leads con correo para ver la vista previa con sus datos reales (primero los cotizados)
+function fuLeadOptions() {
+  const order = { cotizado: 0, agendado: 1, contactado: 2, nuevo: 3, ganado: 4, perdido: 5 };
+  const list = (state.leads || []).filter((l) => l.email).slice()
+    .sort((a, b) => ((order[a.status] ?? 9) - (order[b.status] ?? 9)) || (new Date(b.updated_at) - new Date(a.updated_at)))
+    .slice(0, 40);
+  return [`<option value="">${esc(t('fu.sample'))}</option>`,
+    ...list.map((l) => `<option value="${Number(l.id)}" ${String(l.id) === String(fu.previewLead) ? 'selected' : ''}>${esc(leadName(l))} · ${esc(statusLabel(l.status))}</option>`)].join('');
+}
+
+// Pasa el borrador a los campos (al entrar, al guardar y al descartar)
+function fuFillForm() {
+  const c = fu.draft, d = fu.defaults || {};
+  document.querySelectorAll('#view [data-fu]').forEach((el) => {
+    const path = el.dataset.fu;
+    if (path.startsWith('texts.')) {
+      const k = path.slice(6);
+      el.value = c.texts[k] || '';
+      el.placeholder = (d.texts && d.texts[k]) || '';
+      paintFuField(k);
+    } else {
+      el.value = String(c[path] ?? '');
+      if (el.tagName !== 'SELECT') el.placeholder = String(d[path] ?? '');   // vacío → el valor por defecto
+    }
+    el.classList.remove('invalid');
+  });
+  paintFuRestore();
+}
+
+function paintFuStatus() {
+  const host = $('#fu-status'); if (!host || !fu.saved) return;
+  const c = fu.saved, st = fu.stats || {};
+  const n = (k) => Number(st[k]) || 0;
+  const more = n('cancelled') + n('failed') + n('skipped');
+  host.innerHTML = `
+    <div class="fu-switch-row">
+      <div class="fu-switch-txt"><div class="lab">${t('fu.switchLab')}</div><div class="help">${t('fu.switchHelp')}</div></div>
+      <label class="switch lg" title="${esc(t('fu.switchAria'))}"><input type="checkbox" id="fu-enabled" ${c.enabled ? 'checked' : ''} aria-label="${esc(t('fu.switchAria'))}"><span></span></label>
+    </div>
+    <div class="fu-state ${c.enabled ? 'on' : 'off'}" id="fu-state"></div>
+    ${fu.resend ? '' : `<div class="fu-local">${ICON.info}<p>${t('fu.localWarn')}</p></div>`}
+    <div class="fu-stats">
+      ${[['scheduled', 'blue'], ['sent', 'green'], ['confirmed', 'teal'], ['optouts', 'amber']].map(([k, cls]) =>
+        `<div class="fu-stat ${cls}"><b>${n(k)}</b><span>${t('fu.st.' + k)}</span></div>`).join('')}
+    </div>
+    ${more ? `<p class="help fu-stat-more">${t('fu.stMore', { c: n('cancelled'), f: n('failed'), s: n('skipped') })}</p>` : ''}
+    <details class="fu-rules" id="fu-rules"${fu.rulesOpen ? ' open' : ''}><summary>${t('fu.rulesT')}</summary><ul>${t('fu.rules')}</ul></details>`;
+  paintFuState();
+}
+// Línea de estado (con el aviso de cambios sin guardar)
+function paintFuState() {
+  const el = $('#fu-state'); if (!el || !fu.saved) return;
+  const c = fu.saved;
+  const line = c.enabled ? (c.wait_hours ? t('fu.stateOn', { h: c.wait_hours }) : t('fu.stateOn0')) : t('fu.stateOff');
+  el.className = `fu-state ${c.enabled ? 'on' : 'off'}`;
+  el.innerHTML = `<i></i><span>${line}${c.enabled && fuDirty() ? `<span class="fu-unsaved">${t('fu.stateUnsaved')}</span>` : ''}</span>`;
+}
+function paintFuExample() {
+  const el = $('#fu-example'); if (!el || !fu.draft) return;
+  const c = fu.draft, x = fuExample(c);
+  el.innerHTML = `
+    <p>${t('fu.example', { q: fuAt(x.quoted, x.today), s: c.wait_hours ? fuAt(x.send, x.today) : t('fu.exampleNow'), d: fuAt(x.deadline, x.today) })}</p>
+    <p class="fu-ex-label">${t('fu.exampleLabel')} <span class="fu-ex-chip">${esc(fuEmailDate(x.deadline))}</span></p>
+    <p class="help">${t('fu.exampleTz')}</p>`;
+}
+function paintFuDirty() {
+  const dirty = fuDirty();
+  const d = $('#fu-dirty'); if (d) { d.className = `fu-dirty ${dirty ? 'dirty' : ''}`; d.textContent = dirty ? t('fu.dirty') : t('fu.clean'); }
+  const s = $('#fu-save'); if (s) s.disabled = !dirty;
+  const x = $('#fu-discard'); if (x) x.classList.toggle('hidden', !dirty);   // .btn fija display: el atributo hidden no basta
+  const bar = $('#fu-savebar'); if (bar) bar.classList.toggle('dirty', dirty);
+}
+// «Restaurar original» solo se activa si el grupo difiere del texto original
+function paintFuRestore() {
+  const d = (fu.defaults && fu.defaults.texts) || {};
+  document.querySelectorAll('#view [data-restore]').forEach((b) => {
+    const grp = FU_TEXT_GROUPS.find(([g]) => g === b.dataset.restore);
+    const same = !grp || grp[1].every((k) => String(fu.draft.texts[k] || '') === String(d[k] || ''));
+    b.disabled = same;
+  });
+}
+// Contador de caracteres + avisos (marcador desconocido, HTML) de un campo de texto
+function paintFuField(k) {
+  const v = String(fu.draft.texts[k] || ''), max = fuMax(k);
+  const cc = $(`#view [data-cc="${k}"]`);
+  if (cc) { cc.textContent = `${v.length}/${max}`; cc.classList.toggle('near', v.length >= max * 0.9); }
+  const w = $(`#view [data-warn="${k}"]`); if (!w) return;
+  const msgs = [];
+  const unknown = [...new Set((v.match(FU_BRACE_RE) || []).filter((p) => !FU_PLACEHOLDERS.includes(p.slice(1, -1))))];
+  if (unknown.length) msgs.push(t('fu.warnPh', { p: esc(unknown.join(', ')) }));
+  if (/<\/?[a-z!][^>]*>/i.test(v)) msgs.push(t('fu.warnHtml'));
+  w.hidden = !msgs.length; w.innerHTML = msgs.join('<br>');
+}
+function paintFuInbox() {
+  const el = $('#fu-inbox'); if (!el || !fu.draft) return;
+  const c = fu.draft, p = fu.preview || {};
+  const lead = fu.previewLead ? state.leads.find((l) => String(l.id) === String(fu.previewLead)) : null;
+  const to = lead ? firstName(lead) : 'William';
+  el.innerHTML = `
+    <div class="fu-ib-from"><span class="fu-av">${esc(initials(c.from_name || 'Wyelee'))}</span>
+      <div class="fu-ib-who"><b>${esc(c.from_name || (fu.defaults && fu.defaults.from_name) || '—')}${fu.mailFrom ? ` <span class="fu-ib-addr">&lt;${esc(fu.mailFrom)}&gt;</span>` : ''}</b><span>${t('fu.toLine', { to: esc(to), r: esc(c.reply_to || (fu.defaults && fu.defaults.reply_to) || '—') })}</span></div></div>
+    <div class="fu-ib-subj">${esc(p.subject || c.texts.subject || '')}</div>
+    <div class="fu-ib-pre">${esc(p.preheader || '')}</div>`;
+}
+
+// ----- vista previa: el servidor renderiza el borrador (enlaces "#") y el iframe sandbox lo muestra -----
+function fuSchedulePreview() { clearTimeout(fu.prevT); fu.prevT = setTimeout(fuPreviewNow, 400); }
+async function fuPreviewNow() {
+  clearTimeout(fu.prevT);
+  if (!fu.draft) return;
+  const seq = ++fu.prevSeq;
+  const stage = $('#fu-stage'); if (stage) stage.classList.add('loading');
+  const body = { config: fuPayload(fu.draft) };
+  if (fu.previewLead) body.lead_id = Number(fu.previewLead);
+  try {
+    const r = await api('POST', '/api/automations/followup/preview', body);
+    if (seq !== fu.prevSeq) return;
+    fu.preview = r || {};
+    // El borrador se pinta siempre; lo que no se podría guardar llega como `warnings` (mismo texto que daría Guardar)
+    const pe = $('#fu-perr');
+    const warns = Array.isArray(fu.preview.warnings) ? fu.preview.warnings.map((w) => w && w.error).filter(Boolean) : [];
+    if (pe) { pe.hidden = !warns.length; pe.className = 'fu-perr warn'; pe.innerHTML = warns.length ? `<b>${t('fu.previewWarn')}</b> ${warns.map(esc).join(' · ')}` : ''; }
+    paintFuInbox(); paintFuFrame();
+  } catch (e) {
+    if (seq !== fu.prevSeq || e.message === 'unauth') return;
+    const pe = $('#fu-perr'); if (pe) { pe.hidden = false; pe.className = 'fu-perr'; pe.textContent = t('fu.previewErr', { m: e.message || t('common.error') }); }
+  } finally {
+    const st = $('#fu-stage'); if (st && seq === fu.prevSeq) st.classList.remove('loading');
+  }
+}
+function paintFuFrame() {
+  const fr = $('#fu-frame'); if (!fr || !fu.preview) return;
+  fr.srcdoc = fuInert(fu.preview.html || '');
+}
+function fuLayoutFrame() {
+  const stage = $('#fu-stage'), sc = $('#fu-scaler'), fr = $('#fu-frame'); if (!stage || !sc || !fr) return;
+  const dim = FU_FRAME[fu.device] || FU_FRAME.desktop;
+  const cs = getComputedStyle(stage);
+  const avail = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  if (!(avail > 0)) return;
+  const s = Math.min(1, avail / dim.w);
+  fr.style.width = `${dim.w}px`; fr.style.height = `${dim.h}px`;
+  fr.style.transform = s < 1 ? `scale(${s})` : 'none';
+  sc.style.width = `${Math.floor(dim.w * s)}px`; sc.style.height = `${Math.ceil(dim.h * s)}px`;
+}
+// Al enfocar un campo, la vista previa se desplaza a esa parte del correo
+function fuScrollPreviewTo(group) {
+  const stage = $('#fu-stage'), sc = $('#fu-scaler'); if (!stage || !sc) return;
+  const ys = FU_GROUP_Y[fu.device] || FU_GROUP_Y.desktop, dim = FU_FRAME[fu.device] || FU_FRAME.desktop;
+  if (!(group in ys)) return;
+  const s = sc.offsetHeight / dim.h || 1;
+  stage.scrollTo({ top: Math.max(0, (ys[group] - 40) * s), behavior: 'smooth' });
+}
+
+function wireAutomations(v) {
+  const onEdit = (el) => {
+    const path = el.dataset.fu; if (!path || !fu.draft) return;
+    el.classList.remove('invalid');
+    if (path.startsWith('texts.')) { const k = path.slice(6); fu.draft.texts[k] = el.value; paintFuField(k); paintFuRestore(); }
+    else if (el.tagName === 'SELECT') { fu.draft[path] = Number(el.value); paintFuExample(); }
+    else { fu.draft[path] = el.value; if (path === 'from_name' || path === 'reply_to') paintFuInbox(); }
+    paintFuDirty(); paintFuState(); fuSchedulePreview();
+  };
+  v.addEventListener('input', (e) => { const el = e.target.closest('[data-fu]'); if (el && el.tagName !== 'SELECT') onEdit(el); });
+  v.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.id === 'fu-enabled') { fuToggle(el); return; }
+    if (el.id === 'fu-lead') { fu.previewLead = el.value; paintFuInbox(); fuPreviewNow(); return; }
+    if (el.matches('select[data-fu]')) onEdit(el);
+  });
+  v.addEventListener('focusin', (e) => {
+    const el = e.target.closest('[data-fu]'); if (!el) return;
+    if (el.dataset.fu.startsWith('texts.')) fu.focus = el;
+    const g = el.closest('[data-group]'); if (g) fuScrollPreviewTo(g.dataset.group);
+  });
+  // Los marcadores se insertan en el campo activo sin quitarle el foco
+  v.addEventListener('mousedown', (e) => { if (e.target.closest('[data-ph]')) e.preventDefault(); });
+  v.addEventListener('toggle', (e) => { if (e.target.id === 'fu-rules') fu.rulesOpen = e.target.open; }, true);
+  v.addEventListener('click', async (e) => {
+    const ph = e.target.closest('[data-ph]');
+    if (ph) {
+      const act = document.activeElement;
+      const el = act && act.dataset && act.dataset.fu && act.dataset.fu.startsWith('texts.') ? act : (fu.focus && document.body.contains(fu.focus) ? fu.focus : null);
+      if (!el) { toast(t('fu.phPick')); return; }
+      const ins = `{${ph.dataset.ph}}`;
+      const max = Number(el.maxLength) > 0 ? Number(el.maxLength) : 400;
+      if (el.value.length + ins.length > max) { toast(t('fu.phFull'), 'err'); return; }
+      el.focus();
+      const a = el.selectionStart ?? el.value.length, b = el.selectionEnd ?? el.value.length;
+      el.setRangeText(ins, a, b, 'end');
+      onEdit(el);
+      return;
+    }
+    const rs = e.target.closest('[data-restore]');
+    if (rs) {
+      const grp = FU_TEXT_GROUPS.find(([g]) => g === rs.dataset.restore); if (!grp) return;
+      const d = (fu.defaults && fu.defaults.texts) || {};
+      grp[1].forEach((k) => { fu.draft.texts[k] = d[k] || ''; const el = $(`#fu-t-${k}`); if (el) { el.value = fu.draft.texts[k]; paintFuField(k); } });
+      paintFuRestore(); paintFuDirty(); paintFuState(); fuPreviewNow(); fuScrollPreviewTo(grp[0]);
+      toast(t('fu.restored'));
+      return;
+    }
+    const dv = e.target.closest('[data-dev]');
+    if (dv) {
+      fu.device = dv.dataset.dev === 'mobile' ? 'mobile' : 'desktop'; fu.deviceChosen = true;
+      $('#fu-device').querySelectorAll('[data-dev]').forEach((b) => { const on = b.dataset.dev === fu.device; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+      const st = $('#fu-stage'); st.classList.toggle('mobile', fu.device === 'mobile'); st.classList.toggle('desktop', fu.device === 'desktop'); st.scrollTop = 0;
+      fuLayoutFrame();
+      return;
+    }
+    if (e.target.closest('#fu-save')) { fuSave(); return; }
+    if (e.target.closest('#fu-discard')) {
+      if (!confirm(t('fu.confirmDiscard'))) return;
+      fu.draft = fuClone(fu.saved); fuFillForm(); paintFuExample(); paintFuDirty(); paintFuState(); paintFuInbox(); fuPreviewNow();
+      return;
+    }
+    const tb = e.target.closest('#fu-test'); if (tb) { fuTest(tb); return; }
+    if (e.target.closest('#fu-jobs-refresh')) { fuRefreshStats(); loadFuJobs(); loadFuOptouts(); return; }
+    const jf = e.target.closest('[data-jf]'); if (jf) { fu.jobFilter = jf.dataset.jf; paintFuJobs(); return; }
+    const vj = e.target.closest('[data-view-job]'); if (vj) { openFuJobMail(Number(vj.dataset.viewJob)); return; }
+    const od = e.target.closest('[data-opt-del]'); if (od) { fuRemoveOptout(od); return; }
+  });
+}
+
+// Validación mínima en el panel (el servidor valida todo y responde { error, code, field, errors:[…] })
+function fuValidate(c) {
+  const rt = c.reply_to.trim();
+  if (rt && !FU_EMAIL_RE.test(rt)) return ['reply_to', t('fu.needEmail')];
+  return null;
+}
+const fuFieldEl = (f) => (f ? ($(`#view [data-fu="${f}"]`) || $(`#view [data-fu="texts.${f}"]`)) : null);
+function fuShowInvalid(bad) {
+  const el = fuFieldEl(bad[0]); if (el) { el.classList.add('invalid'); el.focus(); }
+  toast(bad[1], 'err', 4000);
+}
+// Error del servidor al guardar / probar: marca los campos que señala y muestra su mensaje (ya en el idioma del panel)
+function fuServerError(e, fallback) {
+  const errs = (e.data && Array.isArray(e.data.errors) && e.data.errors) || (e.data && e.data.field ? [e.data] : []);
+  let first = null;
+  errs.forEach((x) => { const el = fuFieldEl(x.field); if (el) { el.classList.add('invalid'); if (!first) first = el; } });
+  if (first) first.focus();
+  toast(e.code && e.code !== 'server_error' ? e.message : fallback, 'err', 5000);
+}
+async function fuSave() {
+  const bad = fuValidate(fu.draft); if (bad) { fuShowInvalid(bad); return; }
+  const btn = $('#fu-save'); if (btn) btn.disabled = true;
+  try {
+    const r = await api('PUT', '/api/automations/followup', fuPayload(fu.draft));
+    fuApply(r, false);
+    fuFillForm(); paintFuStatus(); paintFuExample(); paintFuDirty(); paintFuInbox();
+    toast(t('fu.saved'));
+    fuPreviewNow();
+  } catch (e) {
+    if (e.message === 'unauth') return;
+    paintFuDirty();
+    fuServerError(e, t('common.errSave'));
+  }
+}
+// Interruptor general: se guarda al instante (PUT { enabled }); apagarlo cancela los programados en el servidor
+async function fuToggle(cb) {
+  const on = cb.checked, n = Number(fu.stats.scheduled) || 0;
+  const when = fu.saved.wait_hours ? t('fu.whenH', { h: fu.saved.wait_hours }) : t('fu.when0');
+  const msg = on
+    ? t('fu.confirmOn', { when }) + (fuDirty() ? t('fu.confirmOnDirty') : '')
+    : t('fu.confirmOff') + (n ? t('fu.confirmOffN', { n }) : '');
+  if (!confirm(msg)) { cb.checked = !on; return; }
+  cb.disabled = true;
+  try {
+    const r = await api('PUT', '/api/automations/followup', { enabled: on });
+    fuApply(r, true);
+    const nc = Number(r && r.cancelled) || 0;
+    toast(on ? t('fu.turnedOn') : nc ? t('fu.turnedOffN', { n: nc }) : t('fu.turnedOff'));
+  } catch (e) {
+    if (e.message === 'unauth') return;
+    toast(e.code && e.code !== 'server_error' ? e.message : t('common.errSave'), 'err');
+  }
+  paintFuStatus(); paintFuDirty();
+  if (!on) loadFuJobs();
+}
+async function fuTest(btn) {
+  const bad = fuValidate(fu.draft); if (bad) { fuShowInvalid(bad); return; }
+  btn.disabled = true;
+  try {
+    const r = await api('POST', '/api/automations/followup/test', { config: fuPayload(fu.draft) });
+    const st = r && r.status;
+    if (st === 'sent') toast(t('fu.testSent', { email: (r && r.to) || (state.me && state.me.email) || '' }), 'ok', 4000);
+    else if (st === 'skipped') toast(t('fu.testSkipped'), 'ok', 6000);
+    else toast(t('fu.testFailed'), 'err');
+  } catch (e) {
+    if (e.message !== 'unauth') fuServerError(e, t('fu.testFailed'));
+  }
+  btn.disabled = false;
+}
+async function fuRefreshStats() {
+  try { const r = await api('GET', '/api/automations/followup'); if (state.view !== 'automations') return; fuApply(r, true); paintFuStatus(); paintFuDirty(); }
+  catch (e) { /* el historial muestra su propio error */ }
+}
+
+// ----- historial de envíos -----
+async function loadFuJobs() {
+  try {
+    const r = await api('GET', '/api/automations/followup/jobs?limit=200');
+    fu.jobs = Array.isArray(r) ? r : ((r && (r.jobs || r.rows)) || []);
+  } catch (e) {
+    if (e.message === 'unauth') return;
+    const host = $('#fu-jobs'); if (host) host.innerHTML = `<div class="empty">${t('fu.histErr')}</div>`;
+    return;
+  }
+  paintFuJobs();
+}
+const fuJobChip = (s) => `<span class="status-pill fu-js ${FU_JOB_STATUSES.includes(s) ? 'js-' + s : ''}"><i class="dot"></i>${esc(FU_JOB_STATUSES.includes(s) ? t('fu.js.' + s) : String(s || '—'))}</span>`;
+function paintFuJobs() {
+  const host = $('#fu-jobs'), fl = $('#fu-jfilters'); if (!host || !fu.jobs) return;
+  const jobs = fu.jobs;
+  const match = (j, f) => f === 'all' || (f === 'confirmed' ? !!j.confirmed_at : j.status === f);
+  if (!FU_JOB_FILTERS.includes(fu.jobFilter)) fu.jobFilter = 'all';
+  const n = $('#fu-jobs-n'); if (n) n.textContent = jobs.length;
+  if (fl) fl.innerHTML = FU_JOB_FILTERS.map((f) => {
+    const c = jobs.filter((j) => match(j, f)).length;
+    return `<button type="button" class="fbtn ${fu.jobFilter === f ? 'active' : ''} ${c ? '' : 'zero'}" data-jf="${f}" aria-pressed="${fu.jobFilter === f}">${t('fu.jf.' + f)} <span class="n">${c}</span></button>`;
+  }).join('');
+  const rows = jobs.filter((j) => match(j, fu.jobFilter));
+  if (!rows.length) { host.innerHTML = `<div class="empty fu-empty">${jobs.length ? t('fu.histEmptyF') : t('fu.histEmpty')}</div>`; return; }
+  const why = (j) => {
+    if (j.status === 'cancelled' && (j.cancel_reason_label || j.cancel_reason)) return `<span class="sub">${esc(j.cancel_reason_label || fuCancelReason(j.cancel_reason))}</span>`;
+    if ((j.status === 'failed' || j.status === 'skipped') && j.error) return `<span class="sub" title="${esc(j.error)}">${esc(fuErrLabel(j.error))}</span>`;
+    return '';
+  };
+  const when = (j) => {
+    if (j.status === 'sent') return t('fu.when.sent', { d: fmtDateTime(j.sent_at || j.scheduled_at) });
+    if (j.status === 'scheduled') return t('fu.when.sched', { d: fmtDateTime(j.scheduled_at) });
+    return fmtDateTime(j.sent_at || j.scheduled_at || j.created_at);
+  };
+  host.innerHTML = `<div class="fu-tablewrap"><table class="fu-table"><thead><tr>
+      <th>${t('fu.th.client')}</th><th>${t('fu.th.status')}</th><th>${t('fu.th.when')}</th><th>${t('fu.th.deadline')}</th><th>${t('fu.th.confirmed')}</th><th></th>
+    </tr></thead><tbody>
+    ${rows.map((j) => `<tr>
+      <td class="fu-who">${j.lead_id ? `<a class="lead-nm fu-lead-link" href="#lead-${Number(j.lead_id)}">${esc(j.lead_name || `Lead #${Number(j.lead_id)}`)}</a>` : `<span class="lead-nm">${esc(j.lead_name || '—')}</span>`}<span class="sub fu-addr">${esc(j.to_email || '—')}</span></td>
+      <td data-label="${esc(t('fu.th.status'))}">${fuJobChip(j.status)}${why(j)}</td>
+      <td class="nowrap" data-label="${esc(t('fu.th.when'))}">${when(j)}</td>
+      <td class="nowrap" data-label="${esc(t('fu.th.deadline'))}">${esc(j.deadline_label || '—')}</td>
+      <td class="nowrap" data-label="${esc(t('fu.th.confirmed'))}">${j.confirmed_at ? `<span class="fu-conf">✓ ${fmtDateTime(j.confirmed_at)}</span>` : '<span class="fu-dash">—</span>'}</td>
+      <td class="nowrap fu-act"><button type="button" class="btn btn-ghost btn-sm" data-view-job="${Number(j.id)}">${t('fu.viewMail')}</button></td>
+    </tr>`).join('')}
+  </tbody></table></div>`;
+}
+// Copia exacta guardada del correo de ese lead (iframe sandbox, sin scripts y con los enlaces desactivados)
+async function openFuJobMail(id) {
+  const j = (fu.jobs || []).find((x) => Number(x.id) === Number(id)) || {};
+  modal(`
+    <h2>${t('fu.mailT')}</h2>
+    <p class="desc">${esc([j.lead_name, j.to_email].filter(Boolean).join(' · '))}${j.status ? ` · ${esc(FU_JOB_STATUSES.includes(j.status) ? t('fu.js.' + j.status) : j.status)}` : ''}</p>
+    <div class="fu-mm-stage" id="fu-mm-stage"><div class="empty">${t('common.loading')}</div></div>
+    <p class="fu-note fu-mm-note">${t('fu.linksOff')}</p>
+    <div class="modal-foot"><button type="button" class="btn btn-ghost btn-sm" id="fu-mm-close">${t('viewer.close')}</button></div>`, 'wide fu-mm');
+  $('#fu-mm-close').addEventListener('click', closeModal);
+  const stage = $('#fu-mm-stage');
+  try {
+    const r = await api('GET', `/api/automations/followup/jobs/${Number(id)}/html`);
+    if (!$('#fu-mm-stage')) return;
+    const html = r && r.html;
+    if (!html) { stage.innerHTML = `<div class="empty">${t('fu.mailNone')}</div>`; return; }
+    stage.innerHTML = `<iframe sandbox="" referrerpolicy="no-referrer" title="${esc(t('fu.mailT'))}"></iframe>`;
+    const fr = stage.querySelector('iframe');
+    fr.srcdoc = fuInert(html);
+    // Nunca más estrecho que un móvil real (375 px): si el modal lo es, se escala
+    const fit = () => {
+      const w = stage.clientWidth, h = stage.clientHeight; if (!(w > 0)) return;
+      const base = Math.max(w, 375), s = w / base;
+      fr.style.width = `${base}px`; fr.style.height = `${Math.ceil(h / s)}px`; fr.style.transform = s < 1 ? `scale(${s})` : 'none';
+    };
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage);
+  } catch (e) {
+    if (e.message === 'unauth' || !$('#fu-mm-stage')) return;
+    stage.innerHTML = `<div class="empty">${e.code === 'not_found' ? t('fu.mailNone') : t('fu.mailErr')}</div>`;
+  }
+}
+
+// ----- bajas (Spam Act 2003): lista + quitar una baja hecha por error -----
+async function loadFuOptouts() {
+  try {
+    const r = await api('GET', '/api/automations/followup/optouts');
+    fu.optouts = Array.isArray(r) ? r : ((r && (r.optouts || r.rows)) || []);
+  } catch (e) {
+    if (e.message === 'unauth') return;
+    const host = $('#fu-optouts'); if (host) host.innerHTML = `<div class="empty">${t('fu.optErr')}</div>`;
+    return;
+  }
+  paintFuOptouts();
+}
+function paintFuOptouts() {
+  const host = $('#fu-optouts'); if (!host || !fu.optouts) return;
+  const list = fu.optouts;
+  const n = $('#fu-opt-n'); if (n) n.textContent = list.length;
+  if (!list.length) { host.innerHTML = `<p class="muted">${t('fu.optEmpty')}</p>`; return; }
+  const src = (s) => { const k = String(s || '').toLowerCase(); return k === 'link' || k === 'one-click' || k === 'admin' ? t('fu.os.' + k) : esc(s || '—'); };
+  host.innerHTML = `<div class="fu-tablewrap"><table class="fu-table fu-opt-table"><thead><tr>
+      <th>${t('fu.th.email')}</th><th>${t('fu.th.date')}</th><th>${t('fu.th.source')}</th><th></th>
+    </tr></thead><tbody>
+    ${list.map((o) => `<tr>
+      <td><span class="fu-addr">${esc(o.email || '—')}</span>${o.lead_id ? `<a class="sub fu-lead-link" href="#lead-${Number(o.lead_id)}">${esc(o.lead_name || `Lead #${Number(o.lead_id)}`)}</a>` : ''}</td>
+      <td class="nowrap" data-label="${esc(t('fu.th.date'))}">${fmtDateTime(o.created_at)}</td>
+      <td data-label="${esc(t('fu.th.source'))}">${src(o.source)}</td>
+      <td class="nowrap fu-act"><button type="button" class="btn btn-ghost btn-sm danger" data-opt-del="${Number(o.id)}" data-email="${esc(o.email || '')}">${t('fu.optRemove')}</button></td>
+    </tr>`).join('')}
+  </tbody></table></div>`;
+}
+async function fuRemoveOptout(btn) {
+  if (!confirm(t('fu.optConfirm', { email: btn.dataset.email || '' }))) return;
+  btn.disabled = true;
+  try {
+    await api('DELETE', `/api/automations/followup/optouts/${Number(btn.dataset.optDel)}`);
+    toast(t('fu.optRemoved'));
+    await loadFuOptouts();
+    fuRefreshStats();
+  } catch (e) { btn.disabled = false; if (e.message !== 'unauth') toast(e.code && e.code !== 'server_error' ? e.message : t('common.errDelete'), 'err'); }
+}
+
+// ----- ficha del lead: tarjeta «Correo de seguimiento» (estado + «No enviar a este cliente») -----
+function followupCardHTML(lead) {
+  const f = lead.followup || {};
+  const off = !!Number(f.off);
+  let cls = 'off', txt;
+  if (f.confirmed_at) { cls = 'ok'; txt = t('fuLead.confirmed', { d: fmtDateTime(f.confirmed_at) }); }
+  else if (f.optedOut) { cls = 'warn'; txt = t('fuLead.optedOut'); }
+  else if (f.status === 'scheduled') { cls = 'info'; txt = t('fuLead.scheduled', { d: fmtDateTime(f.scheduled_at) }); }
+  else if (f.status === 'sent') { cls = 'ok'; txt = t('fuLead.sent', { d: fmtDateTime(f.sent_at || f.scheduled_at) }); }
+  else if (f.status === 'skipped') { cls = 'warn'; txt = t('fuLead.skipped'); }
+  else if (f.status === 'failed') { cls = 'err'; txt = t('fuLead.failed'); }
+  else if (f.status === 'cancelled') txt = f.cancel_reason_label ? t('fuLead.cancelledWhy', { r: esc(f.cancel_reason_label) }) : t('fuLead.cancelled');
+  else if (off) txt = t('fuLead.off');
+  else if (!f.enabled) txt = t('fuLead.disabled');
+  else if (!lead.email) txt = t('fuLead.noEmail');
+  else if (lead.status === 'nuevo' || lead.status === 'contactado') { cls = 'idle'; txt = t('fuLead.pending'); }
+  else { cls = 'idle'; txt = t('fuLead.none'); }
+  const notes = [];
+  if (f.deadline_label && !f.confirmed_at && !f.optedOut && (f.status === 'scheduled' || f.status === 'sent')) notes.push(t('fuLead.deadline', { d: esc(f.deadline_label) }));
+  if (f.confirmed_at && f.optedOut) notes.push(t('fuLead.optedOutToo'));   // la confirmación manda en el estado; la baja no debe quedar oculta
+  if (!f.enabled && txt !== t('fuLead.disabled')) notes.push(t('fuLead.paused'));
+  return `
+    <div class="section-t">${t('fuLead.title')}</div>
+    <div class="fu-lstate ${cls}"><i></i><span>${txt}</span></div>
+    ${notes.length ? `<p class="help fu-lnote">${notes.join(' ')}</p>` : ''}
+    <label class="fu-off-row"><span class="switch"><input type="checkbox" id="fu-off" ${off ? 'checked' : ''}><span></span></span><span>${t('fuLead.toggle')}</span></label>
+    ${isAdmin() ? `<a class="fu-cfg" href="#automations">${t('fuLead.config')}</a>` : ''}`;
+}
+
+// Cambios sin guardar en el correo automático: aviso al salir de la vista o de la página
+window.addEventListener('beforeunload', (e) => { if (state.me && state.view === 'automations' && fuDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+// ============================================================
 //  ESTADÍSTICAS
 // ============================================================
 async function viewStats(month) {
@@ -1880,6 +2633,11 @@ async function loadSpamLeads() {
 function syncHash() {
   if (!state.me) return;
   const h = location.hash.replace(/^#/, '');
+  // Salir del correo automático con cambios sin guardar: se pregunta; si se cancela, el hash vuelve a #automations
+  if (state.view === 'automations' && h !== 'automations' && fuDirty()) {
+    if (!confirm(t('fu.leaveConfirm'))) { try { history.replaceState(null, '', '#automations'); } catch (e) {} return; }
+    fu.draft = null;
+  }
   const m = h.match(/^lead-(\d+)$/);
   if (m) { state.detailId = Number(m[1]); state.view = 'leadDetail'; }
   else if (VIEWS.includes(h)) { state.view = h; }
