@@ -1,0 +1,250 @@
+<!--meta {
+  "route": "service-areas/sydney/",
+  "title": "Furniture Assembly Sydney | IKEA & Flatpack | Wyelee",
+  "description": "IKEA and flatpack furniture assembled in Sydney homes, apartments and offices: beds, PAX wardrobes, desks, METOD kitchens. Get your quote within 24 hours.",
+  "og": "og-home.jpg",
+  "crumb": "Sydney",
+  "parent": [["Service areas", "service-areas/"]],
+  "nav": "service-areas",
+  "css": ["css/areas.css"],
+  "service": {"name": "Furniture Assembly in Sydney", "serviceType": "Flatpack furniture assembly", "description": "Assembly of IKEA and flatpack furniture from any brand at homes, apartments and offices in Sydney, New South Wales: furniture, wardrobes, disassembly for moves and IKEA METOD kitchen cabinets. Quote within 24 hours.", "areaServed": {"@type": "City", "name": "Sydney", "containedInPlace": {"@type": "State", "name": "New South Wales"}}}
+} -->
+{{CRUMBS}}
+<!-- ═══════════════ PAGE HERO — picker (city preset) + Fig. 1 map ═══════════════ -->
+<section class="page-hero">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Service area &middot; New South Wales</p>
+      <h1>Furniture assembly in Sydney</h1>
+      <p class="lead">IKEA and any flatpack brand, built at your home or office in Sydney, from studio apartments to fit-outs. Tell us your suburb and what&rsquo;s in the boxes and you&rsquo;ll have a quote within 24&nbsp;hours.</p>
+
+      <form class="picker" action="{{R}}quote/" method="get" aria-label="Start your Sydney furniture assembly quote">
+        <input type="hidden" name="city" value="Sydney">
+        <div>
+          <label class="plabel" for="pc"><b>1</b> Where in Sydney?</label>
+          <input type="text" id="pc" name="pc" placeholder="Suburb or postcode, e.g. Marrickville 2204" autocomplete="postal-code" inputmode="text">
+        </div>
+        <fieldset>
+          <legend class="plabel"><b>2</b> What&rsquo;s in the boxes?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="checkbox" name="item" value="Bed frame"><span><svg class="pict" aria-hidden="true"><use href="#p-bed"/></svg>Bed frame</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Wardrobe"><span><svg class="pict" aria-hidden="true"><use href="#p-wardrobe"/></svg>Wardrobe</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Desk or office furniture"><span><svg class="pict" aria-hidden="true"><use href="#p-desk"/></svg>Desk / office</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Bookshelf"><span><svg class="pict" aria-hidden="true"><use href="#p-bookshelf"/></svg>Bookshelf</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Chest of drawers"><span><svg class="pict" aria-hidden="true"><use href="#p-drawers"/></svg>Chest of drawers</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Sofa or sofa bed"><span><svg class="pict" aria-hidden="true"><use href="#p-sofa"/></svg>Sofa / sofa bed</span></label>
+            <label class="tile tile-text"><span class="sr-only">Something else</span><input type="text" name="other" placeholder="Something else? Type it here" autocomplete="off"></label>
+          </div>
+        </fieldset>
+        <div>
+          <p class="plabel"><b>3</b> That&rsquo;s it</p>
+          <button class="btn btn-primary btn-lg" type="submit" data-hero-cta>Get my quote in 24 hours <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="fine">No obligation. Photos and details come next &mdash; or text a photo of the box to <a href="sms:+61432470313">{{PHONE}}</a>.</p>
+      </form>
+    </div>
+
+    <div class="hero-fig">
+      <figure class="figure area-map map-focus" data-city="sydney">
+        {{MAP}}
+        <figcaption><span class="fig">Fig. 1</span><span>Sydney, New South Wales, our home base. Send your suburb and postcode and we&rsquo;ll confirm within 24 hours.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES IN THIS CITY — contents ledger ═══════════════ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="split" style="align-items:end;margin-bottom:28px">
+      <div>
+        <p class="eyebrow">Contents</p>
+        <h2>What we build in Sydney</h2>
+      </div>
+      <p class="lead" style="margin:0">Four services, one quote form. Pick the closest match &mdash; we&rsquo;ll sort out the rest.</p>
+    </div>
+    <ul class="parts ledger rv">
+      <li><a href="{{R}}furniture-assembly/">
+        <span class="num">01</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-bed"/></svg></span>
+        <span class="part-name">Furniture Assembly</span>
+        <p class="part-desc">Beds, desks, drawers, bookshelves, TV units and office furniture from IKEA and any other flatpack brand.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}wardrobe-assembly/">
+        <span class="num">02</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-wardrobe"/></svg></span>
+        <span class="part-name">Wardrobe Assembly</span>
+        <p class="part-desc">IKEA PAX, sliding-door, walk-in and free-standing wardrobes, built level and fixed to the wall.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}disassembly-service/">
+        <span class="num">03</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-drawers-tag"/></svg></span>
+        <span class="part-name">Disassembly Service</span>
+        <p class="part-desc">Moving house? Every fitting bagged and labelled per item, ready to go back together at the new place.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}ikea-kitchen-assembly/">
+        <span class="num">04</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-kitchen"/></svg></span>
+        <span class="part-name">IKEA Kitchen Assembly</span>
+        <p class="part-desc">IKEA METOD cabinets: carcasses, doors, drawers, hinges, legs and plinths. Basic cabinet assembly only.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ SITE NOTES — local facts with sources + Fig. 2 job photo ═══════════════ -->
+<section class="section bg-fog" id="site-notes">
+  <div class="wrap">
+    <p class="eyebrow">Site notes</p>
+    <h2 style="margin-bottom:28px">Good to know in Sydney</h2>
+    <div class="notes-layout">
+      <ol class="site-notes rv">
+        <li>
+          <h3>Shopping at IKEA in Sydney</h3>
+          <p>Sydney has three full IKEA stores: IKEA Tempe (634&ndash;726 Princes Highway, Tempe), IKEA Rhodes (1 Oulton Avenue, Rhodes) and IKEA Marsden Park (1 Hollinsworth Road, Marsden Park). IKEA Belrose is a Plan &amp; order point, for planning and ordering; Click &amp; Collect isn&rsquo;t available there.</p>
+          <p>Wherever you shop, keep the boxes sealed until we arrive. We unpack them in the room the furniture is going into, so no fittings go astray.</p>
+          <p class="src">Sources: <a href="https://www.ikea.com/au/en/stores/tempe/" target="_blank" rel="noopener">IKEA &mdash; Tempe store page</a> &middot; <a href="https://www.ikea.com/au/en/stores/rhodes/" target="_blank" rel="noopener">IKEA &mdash; Rhodes store page</a> &middot; <a href="https://www.ikea.com/au/en/stores/marsden-park/" target="_blank" rel="noopener">IKEA &mdash; Marsden Park store page</a> &middot; <a href="https://www.ikea.com/au/en/stores/belrose-plan-and-order-point/" target="_blank" rel="noopener">IKEA &mdash; Belrose Plan &amp; order point</a></p>
+        </li>
+        <li>
+          <h3>Renting? Get written permission first</h3>
+          <p>In New South Wales a tenant needs the landlord&rsquo;s written permission to install a fixture or make an alteration, unless the lease allows it. A landlord must not unreasonably refuse consent to minor changes. The Residential Tenancies Regulation&nbsp;2019 lists securing furniture to a wall (other than a tiled wall), if it&rsquo;s necessary for the safe use of the furniture, as one of them. Furniture here includes bookcases, drawers, wardrobes, sideboards and TVs.</p>
+          <p>That protection has exceptions: land lease communities, homes on the loose-fill asbestos register, heritage items, and strata work that would affect common property or break the by-laws (see the next note). The tenant pays for the change unless the landlord agrees to pay. If consent is refused, the tenant can apply to NCAT. Once you have the OK in writing, mention it in the quote form.</p>
+          <p class="src">Source: <a href="https://www.nsw.gov.au/housing-and-construction/rules/making-changes-to-a-rental-property" target="_blank" rel="noopener">NSW Government &mdash; making changes to a rental property</a></p>
+        </li>
+        <li>
+          <h3>In a strata building? Check the by-laws</h3>
+          <p>For renters in a strata building, the protection for minor changes doesn&rsquo;t apply where the work would affect common property (other than cosmetic work) or break the strata by-laws. So before anything is fixed to a wall, check the by-laws as well as your lease. In the quote form notes, tell us the floor and whether there&rsquo;s a lift.</p>
+          <p class="src">Source: <a href="https://www.nsw.gov.au/housing-and-construction/rules/making-changes-to-a-rental-property" target="_blank" rel="noopener">NSW Government &mdash; making changes to a rental property</a></p>
+        </li>
+        <li>
+          <h3>Bought it somewhere else?</h3>
+          <p>Kmart, Bunnings, Fantastic Furniture, Officeworks, Amart, Harvey Norman, Temple &amp; Webster or an online store: it&rsquo;s the same quote form and the same 24&nbsp;hours. Tick the brand in the form, or &ldquo;Other&rdquo; and type the store.</p>
+        </li>
+      </ol>
+      <figure class="figure">
+        <div class="photo-tall"><img src="{{R}}img/work/besta-tv-wall-m.jpg" srcset="{{R}}img/work/besta-tv-wall-m.jpg 640w, {{R}}img/work/besta-tv-wall.jpg 900w" sizes="(min-width: 960px) 320px, 90vw" width="900" height="1600" alt="White IKEA BEST&Aring; wall unit with an open space for a TV, lit glass-door cabinets in the top corners and open shelves" loading="lazy" decoding="async"></div>
+        <figcaption><span class="fig">Fig. 2</span><span>From <a href="{{R}}our-work/#job-03">our work</a>: a BEST&Aring; TV wall unit, built around the space for the screen.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ YOUR NEXT 24 HOURS — step sheet ═══════════════ -->
+<section class="section" id="how-it-works">
+  <div class="wrap">
+    <div class="split" style="align-items:end;margin-bottom:28px">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Your next 24 hours</h2>
+      </div>
+      <p class="lead" style="margin:0">You send one message. We check it, quote it and build it on your chosen day.</p>
+    </div>
+    <div class="stepsheet rv">
+      <div class="brackets" aria-hidden="true">
+        <div class="bracket you">You</div>
+        <div class="bracket">Wyelee</div>
+      </div>
+      <div class="sheet">
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>1</b> Today</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-phone-box"/></svg>
+          <h3>Send your order or a photo</h3>
+          <p>A screenshot of your order is enough. Add your Sydney suburb and postcode.</p>
+        </div>
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>2</b> Within 24 hours</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-quote-clock"/></svg>
+          <h3>You get your quote</h3>
+          <p>We check the items, quantities and access, then send you one clear price. No obligation.</p>
+        </div>
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>3</b> Your chosen day</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-level-key"/></svg>
+          <h3>We build it</h3>
+          <p>Assembled to the instructions, levelled, tall units anchored where required, packaging flattened.</p>
+        </div>
+      </div>
+      <div class="tape" aria-hidden="true">
+        <div class="rule"></div>
+        <div class="labels"><span>Today</span><span>Within 24 h</span><span>Your chosen day</span></div>
+      </div>
+      <p class="muted" style="margin:18px 0 0;max-width:60ch">Often same or next day, subject to availability. Pick your preferred days and times in the quote form.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="section bg-fog" id="faq">
+  <div class="wrap-narrow">
+    <p class="eyebrow">Troubleshooting</p>
+    <h2>Sydney questions</h2>
+    <div class="faq" style="margin-top:24px">
+      <details class="faq-item">
+        <summary>Which parts of Sydney do you cover?</summary>
+        <div><p>We&rsquo;re based in Sydney. Send your suburb and postcode with your quote request and we&rsquo;ll confirm within 24 hours that we can get to you, along with your quote.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Does it matter which IKEA store I buy from?</summary>
+        <div><p>No. Tempe, Rhodes, Marsden Park, an order placed at the Belrose Plan &amp; order point or online: the quote works the same way. Send a screenshot of your cart or order, the article numbers or links to the products, even before you buy.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>I&rsquo;m renting. Can you secure a bookcase or wardrobe to the wall?</summary>
+        <div><p>Yes, once you have your landlord&rsquo;s written permission, or if your lease already allows it. In New South Wales a landlord must not unreasonably refuse consent to securing furniture to a wall (other than a tiled wall) where it&rsquo;s needed for safe use. There are exceptions, such as heritage items and strata work that would affect common property or break the by-laws. If you know the wall type (plasterboard, brick or stud), add it in the quote form.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you assemble office furniture in Sydney?</summary>
+        <div><p>Yes. Desks, chairs, storage units and other flatpack office furniture, for businesses as well as homes. List the items or send the order, and tell us about access (floor, lift) in the quote form notes.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>How soon can you come?</summary>
+        <div><p>Often the same or next day, subject to availability. Tell us your preferred days and times in the quote form and we&rsquo;ll confirm them with your quote.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ OTHER SERVICE AREAS ═══════════════ -->
+<section class="section" id="other-areas">
+  <div class="wrap">
+    <p class="eyebrow">Index</p>
+    <h2 style="margin-bottom:28px">Other service areas</h2>
+    <ul class="areas-index cols-3 rv">
+      <li><a href="{{R}}service-areas/adelaide/"><span class="area-name">Adelaide</span><small>South Australia</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/brisbane/"><span class="area-name">Brisbane</span><small>Queensland</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/perth/"><span class="area-name">Perth</span><small>Western Australia</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/across-australia/"><span class="area-name">Across Australia</span><small>Other cities and regional areas</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/auckland/"><span class="area-name">Auckland</span><small>New Zealand &middot; IKEA only</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/"><span class="area-name">All service areas</span><small>Map and postcode check</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA SLIP ═══════════════ -->
+<section class="section-tight" id="start">
+  <div class="wrap">
+    <div class="slip rv">
+      <svg class="scissors pict" aria-hidden="true"><use href="#p-scissors"/></svg>
+      <div class="grid">
+        <div>
+          <p class="eyebrow">Start here</p>
+          <h2>Get your Sydney quote within 24 hours</h2>
+          <p>Tell us where and what. We&rsquo;ll check it and send your quote within 24 hours &mdash; the rest we sort out by phone or text.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="{{R}}quote/?city=Sydney">Get my quote <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="sms:+61432470313"><svg class="ic" aria-hidden="true"><use href="#i-sms"/></svg> Text a photo to {{PHONE}}</a>
+          </div>
+        </div>
+        <ul class="rail">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="{{TEL}}">Call or text {{PHONE}}</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><a href="{{WA}}" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Sydney, Australia &middot; our home base</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

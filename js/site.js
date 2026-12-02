@@ -433,5 +433,12 @@
     if (items.length && q.elements.items && !q.elements.items.value) {
       q.elements.items.value = items.map(function (i) { return i + ' × 1'; }).join('\n');
     }
+    /* ?city= from the service-area pages (/service-areas/<city>/) preselects "City or region" when it matches an option */
+    var city = (p.get('city') || '').trim().toLowerCase(), sel = q.elements.city;
+    if (city && sel && sel.tagName === 'SELECT' && !sel.value) {
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value && sel.options[i].value.toLowerCase() === city) { sel.selectedIndex = i; break; }
+      }
+    }
   }
 })();

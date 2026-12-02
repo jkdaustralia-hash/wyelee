@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'use', 'path', 'circle', 'rect', 'polygon', 'line', 'polyline', 'wbr'}
 PRIVATE = ('_', 'webui', 'lib', 'api', 'data', 'node_modules')   # back office / server folders: not site pages
-pages = ['index.html'] + sorted(g for g in glob.glob('*/index.html') if not g.startswith(PRIVATE))
+pages = ['index.html'] + sorted(g.replace(os.sep, '/') for g in glob.glob('**/index.html', recursive=True) if g != 'index.html' and not g.startswith(PRIVATE) and not g.startswith('dist'))   # nested routes too (service-areas/<city>/)
 
 
 class P(HTMLParser):
@@ -62,7 +62,7 @@ for pg in pages:
     p = P()
     p.feed(s)
     dup = [k for k, v in p.ids.items() if v > 1]
-    tokens = re.findall(r'\{\{[A-Z]+\}\}', s)
+    tokens = re.findall(r'\{\{[A-Z_]+\}\}', s)
     ld = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
     ldok = []
     for l in ld:
@@ -100,5 +100,5 @@ for pg in pages:
     if unlabelled: flags.append('unlabelled controls %s' % unlabelled)
     if any(isinstance(x, str) for x in ldok): flags.append('jsonld %s' % ldok)
     problems += len(flags)
-    print('%-34s %s' % (pg, ' | '.join(flags) if flags else 'OK  (ld: %s)' % (ldok[0] if ldok else '-')))
+    print('%-44s %s' % (pg, ' | '.join(flags) if flags else 'OK  (ld: %s)' % (ldok[0] if ldok else '-')))
 print('TOTAL flags:', problems)

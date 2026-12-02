@@ -1,0 +1,116 @@
+<!--meta {
+  "route": "service-areas/",
+  "title": "Service Areas — Australia and Auckland, NZ | Wyelee",
+  "description": "IKEA and flatpack furniture assembly in Adelaide, Sydney, Brisbane, Perth and across Australia, plus IKEA-only assembly in Auckland, NZ. Quote in 24 hours.",
+  "og": "og-home.jpg",
+  "crumb": "Service areas",
+  "nav": "service-areas",
+  "css": ["css/areas.css"]
+} -->
+{{CRUMBS}}
+<!-- ═══════════════ PAGE HERO — postcode check + Fig. 1 map ═══════════════ -->
+<section class="page-hero">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Service areas</p>
+      <h1>Where we assemble</h1>
+      <p class="lead">Adelaide, Sydney, Brisbane and Perth, other cities across Australia, and Auckland in New Zealand, where we assemble IKEA furniture only. Pick your area below, or send your suburb or postcode and you&rsquo;ll hear within 24&nbsp;hours whether we can get an assembler to you.</p>
+      <form class="pc-form" action="{{R}}quote/" method="get">
+        <label class="sr-only" for="pc-areas">Your suburb or postcode</label>
+        <input type="text" id="pc-areas" name="pc" placeholder="Your suburb or postcode" autocomplete="postal-code">
+        <button class="btn btn-primary" type="submit" data-hero-cta>Start my quote <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+    </div>
+    <div class="hero-fig">
+      <figure class="figure area-map map-all">
+        {{MAP_ANZ}}
+        <figcaption><span class="fig">Fig. 1</span><span>Adelaide, Sydney, Brisbane, Perth and Auckland. Somewhere else? Send your postcode.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ INDEX OF AREAS ═══════════════ -->
+<section class="section" id="areas">
+  <div class="wrap">
+    <p class="eyebrow">Index</p>
+    <h2 style="margin-bottom:28px">Choose your area</h2>
+    <ul class="areas-index cols-3 rv">
+      <li><a href="{{R}}service-areas/adelaide/"><span class="area-name">Adelaide</span><small>South Australia</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/sydney/"><span class="area-name">Sydney</span><small>New South Wales</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/brisbane/"><span class="area-name">Brisbane</span><small>Queensland</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/perth/"><span class="area-name">Perth</span><small>Western Australia</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/across-australia/"><span class="area-name">Across Australia</span><small>Other cities and regional areas</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/auckland/"><span class="area-name">Auckland</span><small>New Zealand &middot; IKEA only</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ SAME SHEET EVERYWHERE — sign-off checklist ═══════════════ -->
+<section class="section bg-fog signoff rv" id="same-everywhere">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Same sheet, every city</p>
+      <h2>One way of working, wherever the boxes are</h2>
+      <p class="lead">The city changes. The checklist doesn&rsquo;t.</p>
+    </div>
+    <ul class="checklist">
+      <li style="--k:0"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><div><strong>A quote within 24 hours</strong><p>Send your order or a photo of the boxes with your suburb and postcode. One clear price, no obligation.</p></div></li>
+      <li style="--k:1"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><div><strong>Every tool arrives with us</strong><p>Drill, spirit level, Allen keys and wall-anchoring fixings. You supply the boxes.</p></div></li>
+      <li style="--k:2"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><div><strong>Built to the instructions, level and anchored</strong><p>Tall units fixed to the wall where the manufacturer&rsquo;s instructions call for it.</p></div></li>
+      <li style="--k:3"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><div><strong>Packaging flattened and tidied</strong><p>Want it taken away? Tick the add-on in the quote form.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="section" id="faq">
+  <div class="wrap-narrow">
+    <p class="eyebrow">Troubleshooting</p>
+    <h2>Service area questions</h2>
+    <div class="faq" style="margin-top:24px">
+      <details class="faq-item">
+        <summary>My suburb isn&rsquo;t listed. Can you still come?</summary>
+        <div><p>Send your suburb and postcode with your quote request. We have assemblers in other cities across Australia and will tell you within 24 hours whether we can get one to you. See <a href="{{R}}service-areas/across-australia/">furniture assembly across Australia</a>.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you work in New Zealand?</summary>
+        <div><p>Yes, in Auckland, for IKEA furniture only. Choose Auckland in the quote form and IKEA is ticked for you. Our number is Australian, so from New Zealand call or text +61&nbsp;432&nbsp;470&nbsp;313, or message us on WhatsApp. More on the <a href="{{R}}service-areas/auckland/">Auckland page</a>.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Where is Wyelee based?</summary>
+        <div><p>We&rsquo;re based in Sydney, Australia, with assemblers in Adelaide, Brisbane, Perth and other cities. Quotes are handled the same way wherever you are: through the quote form, by text or on WhatsApp.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>How soon can an assembler come?</summary>
+        <div><p>Often the same or next day, subject to availability in your area. Tell us your preferred days and times in the quote form and we&rsquo;ll confirm them with your quote.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA SLIP ═══════════════ -->
+<section class="section-tight" id="start">
+  <div class="wrap">
+    <div class="slip rv">
+      <svg class="scissors pict" aria-hidden="true"><use href="#p-scissors"/></svg>
+      <div class="grid">
+        <div>
+          <p class="eyebrow">Start here</p>
+          <h2>Get your quote within 24 hours</h2>
+          <p>Tell us where and what. We&rsquo;ll check it and send your quote within 24 hours &mdash; the rest we sort out by phone or text.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="{{R}}quote/">Get my quote <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="sms:+61432470313"><svg class="ic" aria-hidden="true"><use href="#i-sms"/></svg> Text a photo to {{PHONE}}</a>
+          </div>
+        </div>
+        <ul class="rail">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="{{TEL}}">Call or text {{PHONE}}</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><a href="{{WA}}" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Sydney, Australia &middot; assemblers across Australia</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

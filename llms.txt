@@ -1,6 +1,6 @@
 # Wyelee — Furniture Assembly & Installation
 
-> IKEA and flatpack furniture assembly service for homes and businesses in Adelaide, Sydney, Brisbane, Perth and across Australia. Customers send their order details or a photo and receive a quote within 24 hours. Phone/SMS 0432 470 313. Email Kenleong23@wyeleeassembly.com.au.
+> IKEA and flatpack furniture assembly service for homes and businesses in Adelaide, Sydney, Brisbane, Perth and across Australia, and IKEA furniture assembly (IKEA only) in Auckland, New Zealand. Customers send their order details or a photo and receive a quote within 24 hours. Phone/SMS 0432 470 313 (from New Zealand: +61 432 470 313). Email Kenleong23@wyeleeassembly.com.au.
 
 ## Services
 - [Furniture Assembly](https://wyeleeassembly.com.au/furniture-assembly/): any flatpack furniture from IKEA, Fantastic Furniture, Officeworks, Bunnings, Harvey Norman, Amart and online stores — beds, wardrobes, desks, drawers, bookshelves, TV units, sofas, outdoor and office furniture.
@@ -8,9 +8,18 @@
 - [Disassembly Service](https://wyeleeassembly.com.au/disassembly-service/): careful dismantling for moves, fittings bagged and labelled per item, optional re-assembly.
 - [IKEA Kitchen Assembly](https://wyeleeassembly.com.au/ikea-kitchen-assembly/): assembly of IKEA METOD kitchen cabinets (carcasses, doors, drawers, hinges, legs, plinths). No plumbing, electrical or benchtop work.
 
+## Service areas
+- [All service areas](https://wyeleeassembly.com.au/service-areas/): where Wyelee assembles furniture and how to check your suburb or postcode.
+- [Adelaide](https://wyeleeassembly.com.au/service-areas/adelaide/): furniture assembly across the Adelaide metro area, South Australia.
+- [Sydney](https://wyeleeassembly.com.au/service-areas/sydney/): furniture assembly in Sydney, New South Wales, where Wyelee is based.
+- [Brisbane](https://wyeleeassembly.com.au/service-areas/brisbane/): furniture assembly across the Brisbane area, Queensland.
+- [Perth](https://wyeleeassembly.com.au/service-areas/perth/): furniture assembly in Perth, Western Australia.
+- [Across Australia](https://wyeleeassembly.com.au/service-areas/across-australia/): other Australian cities and regional areas: send a postcode and Wyelee confirms within 24 hours whether an assembler can get there.
+- [Auckland](https://wyeleeassembly.com.au/service-areas/auckland/): IKEA furniture assembly only (no other brands) in Auckland, New Zealand; quotes within 24 hours, contact by WhatsApp or +61 432 470 313.
+
 ## Our work
 - [Our work](https://wyeleeassembly.com.au/our-work/): photos of real jobs by the Wyelee team, taken on the job — IKEA PAX wardrobes (lit interiors, six-door, walk-in, corner), an IKEA BESTÅ TV wall unit, IKEA HEMNES and MALM beds, storage beds with LED headboards, an IKEA MALM chest of drawers and an office meeting room. Filter by wardrobes, beds, storage & TV units or office.
 
 ## Get a quote
-- [Quote form](https://wyeleeassembly.com.au/quote/): suburb and postcode, brand (IKEA, Kmart and other stores), items (name, article number or link), condition, photos, preferred days — quote within 24 hours.
+- [Quote form](https://wyeleeassembly.com.au/quote/): suburb, postcode and city (Adelaide, Sydney, Brisbane, Perth, Melbourne, other Australian areas, or Auckland — IKEA only), brand (IKEA, Kmart and other stores), items (name, article number or link), condition, photos, preferred days — quote within 24 hours.
 - [Contact](https://wyeleeassembly.com.au/contact/)

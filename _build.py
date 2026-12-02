@@ -21,6 +21,7 @@ BRAND = 'Wyelee'
 TAGLINE = 'Furniture Assembly & Installation'
 PHONE_DISPLAY = '0432 470 313'
 PHONE_TEL = '+61432470313'
+PHONE_INTL = '+61 432 470 313'   # how the number is shown on the New Zealand page (lang en-NZ)
 WA = 'https://wa.me/61432470313'
 WA_TEXT = 'Hi Wyelee, I would like a quote for furniture assembly.'
 EMAIL = 'Kenleong23@wyeleeassembly.com.au'
@@ -29,13 +30,38 @@ CITY = 'Sydney'
 AREAS = ['Adelaide', 'Sydney', 'Brisbane', 'Perth']
 YEAR = '2026'
 
+# Service-area pages (/service-areas/<slug>/): route, menu label, small line under it, country.
+# Order = Adelaide first (ad campaign), then the other cities, Australia-wide, then New Zealand.
+AREA_HUB = 'service-areas/'
+AREA_PAGES = [
+    ('service-areas/adelaide/', 'Adelaide', 'South Australia', 'AU'),
+    ('service-areas/sydney/', 'Sydney', 'New South Wales', 'AU'),
+    ('service-areas/brisbane/', 'Brisbane', 'Queensland', 'AU'),
+    ('service-areas/perth/', 'Perth', 'Western Australia', 'AU'),
+    ('service-areas/across-australia/', 'Across Australia', 'Other cities and regional areas', 'AU'),
+    ('service-areas/auckland/', 'Auckland', 'New Zealand · IKEA only', 'NZ'),
+]
+AREA_LLMS = {   # one line per area page in llms.txt
+    'service-areas/adelaide/': 'furniture assembly across the Adelaide metro area, South Australia.',
+    'service-areas/sydney/': 'furniture assembly in Sydney, New South Wales, where Wyelee is based.',
+    'service-areas/brisbane/': 'furniture assembly across the Brisbane area, Queensland.',
+    'service-areas/perth/': 'furniture assembly in Perth, Western Australia.',
+    'service-areas/across-australia/': 'other Australian cities and regional areas: send a postcode and Wyelee confirms within 24 hours whether an assembler can get there.',
+    'service-areas/auckland/': 'IKEA furniture assembly only (no other brands) in Auckland, New Zealand; quotes within 24 hours, contact by WhatsApp or +61 432 470 313.',
+}
+# Cities in the business-wide JSON-LD (areaServed): the four Australian cities, Australia, Auckland and New Zealand
+AREA_SERVED = ([{'@type': 'City', 'name': a, 'containedInPlace': {'@type': 'Country', 'name': 'Australia'}} for a in AREAS]
+               + [{'@type': 'Country', 'name': 'Australia'},
+                  {'@type': 'City', 'name': 'Auckland', 'containedInPlace': {'@type': 'Country', 'name': 'New Zealand'}}])
+
 SERVICES = [
     ('furniture-assembly/', 'Furniture Assembly', 'Any flatpack, any brand'),
     ('wardrobe-assembly/', 'Wardrobe Assembly', 'PAX, sliding doors, walk-ins'),
     ('disassembly-service/', 'Disassembly Service', 'Dismantled and labelled for your move'),
     ('ikea-kitchen-assembly/', 'IKEA Kitchen Assembly', 'METOD cabinets, basic scope'),
 ]
-PAGES_ORDER = ['', 'furniture-assembly/', 'wardrobe-assembly/', 'disassembly-service/', 'ikea-kitchen-assembly/', 'our-work/', 'quote/', 'contact/']
+PAGES_ORDER = (['', 'furniture-assembly/', 'wardrobe-assembly/', 'disassembly-service/', 'ikea-kitchen-assembly/', AREA_HUB]
+               + [r for r, *_ in AREA_PAGES] + ['our-work/', 'quote/', 'contact/'])
 
 
 # ─────────────────────────── SVG sprite (icons used by all pages) ───────────────────────────
@@ -140,6 +166,11 @@ def wa_href(text=WA_TEXT):
     return WA + '?text=' + quote(text)
 
 
+def parents(m):
+    """Intermediate breadcrumb levels from meta "parent": [["Service areas", "service-areas/"]] → [(name, route)]."""
+    return [(p[0], p[1]) for p in m.get('parent', [])]
+
+
 def cur(route, href_route):
     if route == href_route:
         return ' aria-current="page"'
@@ -154,8 +185,9 @@ def head(m, route):
     title = m['title']
     desc = m['description']
     ld = jsonld(m, route)
+    lang = m.get('lang', 'en-AU')   # the Auckland page is en-NZ; everything else en-AU
     return f'''<!DOCTYPE html>
-<html lang="en-AU" class="no-js">
+<html lang="{lang}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -166,7 +198,7 @@ def head(m, route):
 <meta name="theme-color" content="#1D153E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{BRAND}">
-<meta property="og:locale" content="en_AU">
+<meta property="og:locale" content="{lang.replace('-', '_')}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
@@ -199,6 +231,11 @@ def header(route):
     menu = ''.join(
         f'<li><a href="{R}{r}"{cur(route, r)}><span>{esc(n)}<small>{esc(sub)}</small></span></a></li>'
         for r, n, sub in SERVICES)
+    areas_cur = ' data-current="true"' if route.startswith(AREA_HUB) else ''
+    areas_menu = ''.join(
+        f'<li><a href="{R}{r}"{cur(route, r)}><span>{esc(n)}<small>{esc(sub)}</small></span></a></li>'
+        for r, n, sub, _ in AREA_PAGES) + f'<li class="menu-all"><a href="{R}{AREA_HUB}"{cur(route, AREA_HUB)}><span>All service areas</span></a></li>'
+    drawer_areas = ''.join(f'<a href="{R}{r}"{cur(route, r)}>{esc(n)}{" (NZ)" if c == "NZ" else ""}</a>' for r, n, _, c in AREA_PAGES)
     return f'''<header class="site-header">
   <div class="wrap">
     <a class="brand" href="{R if R else './'}" aria-label="{BRAND} — {TAGLINE}, home">
@@ -209,6 +246,10 @@ def header(route):
       <div class="has-menu">
         <button type="button" aria-expanded="false" aria-haspopup="true"{services_cur.replace('aria-current', 'data-current')}>Services {ic('chev-down')}</button>
         <ul class="menu">{menu}</ul>
+      </div>
+      <div class="has-menu">
+        <button type="button" aria-expanded="false" aria-haspopup="true"{areas_cur}>Areas {ic('chev-down')}</button>
+        <ul class="menu">{areas_menu}</ul>
       </div>
       <a href="{R}our-work/"{cur(route, 'our-work/')}>Our work</a>
       <a href="{R}contact/"{cur(route, 'contact/')}>Contact</a>
@@ -237,6 +278,8 @@ def header(route):
         <a href="{R}disassembly-service/"{cur(route, 'disassembly-service/')}>Disassembly Service</a>
         <a href="{R}ikea-kitchen-assembly/"{cur(route, 'ikea-kitchen-assembly/')}>IKEA Kitchen Assembly</a>
       </div>
+      <a href="{R}{AREA_HUB}"{cur(route, AREA_HUB)}>Service areas</a>
+      <div class="sub">{drawer_areas}</div>
       <a href="{R}our-work/"{cur(route, 'our-work/')}>Our work</a>
       <a href="{R}contact/"{cur(route, 'contact/')}>Contact</a>
     </nav>
@@ -263,7 +306,7 @@ def footer(route, m=None):
     m = m or {}
     R = rel(route)
     svc = ''.join(f'<li><a href="{R}{r}">{esc(n)}</a></li>' for r, n, _ in SERVICES)
-    areas = ''.join(f'<li>{esc(a)}</li>' for a in AREAS)
+    areas = ''.join(f'<li><a href="{R}{r}">{esc(n)}{", New Zealand" if c == "NZ" else ""}</a></li>' for r, n, _, c in AREA_PAGES)
     return f'''</main>
 <footer class="site-footer">
   <div class="wrap">
@@ -277,8 +320,8 @@ def footer(route, m=None):
         <ul>{svc}</ul>
       </div>
       <div>
-        <h3>Service areas</h3>
-        <ul class="areas">{areas}<li>Across Australia</li></ul>
+        <h3><a href="{R}{AREA_HUB}">Service areas</a></h3>
+        <ul class="areas">{areas}</ul>
       </div>
       <div>
         <h3>Contact</h3>
@@ -313,9 +356,9 @@ def org():
         'name': BRAND, 'alternateName': 'Wyelee Furniture Assembly & Installation', 'url': SITE,
         'logo': SITE + 'img/logo/wyelee-isotipo-color.png', 'image': SITE + 'img/og-home.jpg',
         'telephone': PHONE_TEL, 'email': EMAIL,
-        'description': 'IKEA and flatpack furniture assembly and installation for homes and businesses across Australia. Quotes within 24 hours.',
+        'description': 'IKEA and flatpack furniture assembly and installation for homes and businesses across Australia, and IKEA furniture assembly in Auckland, New Zealand. Quotes within 24 hours.',
         'address': {'@type': 'PostalAddress', 'addressLocality': CITY, 'addressRegion': 'NSW', 'addressCountry': 'AU'},
-        'areaServed': [{'@type': 'City', 'name': a} for a in AREAS] + [{'@type': 'Country', 'name': 'Australia'}],
+        'areaServed': AREA_SERVED,
         'sameAs': [],
         'contactPoint': {'@type': 'ContactPoint', 'telephone': PHONE_TEL, 'contactType': 'customer service', 'availableLanguage': 'en'},
         'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n, 'url': SITE + r}} for r, n, _ in SERVICES],
@@ -346,21 +389,21 @@ def jsonld(m, route):
     graph = [org()]
     graph.append({'@type': 'WebSite', '@id': SITE + '#website', 'url': SITE, 'name': BRAND, 'publisher': {'@id': SITE + '#business'}, 'inLanguage': 'en-AU'})
     page = {'@type': 'WebPage', '@id': SITE + route + '#webpage', 'url': SITE + route, 'name': m['title'], 'description': m['description'],
-            'isPartOf': {'@id': SITE + '#website'}, 'about': {'@id': SITE + '#business'}, 'inLanguage': 'en-AU'}
+            'isPartOf': {'@id': SITE + '#website'}, 'about': {'@id': SITE + '#business'}, 'inLanguage': m.get('lang', 'en-AU')}
     if m.get('_gallery'):   # ImageGallery is a WebPage subtype: real job photos only, never reviews or ratings
         page['@type'] = 'ImageGallery'
         page['image'] = m['_gallery']
         page['primaryImageOfPage'] = m['_gallery'][0]
     graph.append(page)
     if route:
-        crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE},
-                  {'@type': 'ListItem', 'position': 2, 'name': m.get('crumb', m['title']), 'item': SITE + route}]
+        trail = [('Home', SITE)] + [(n, SITE + r) for n, r in parents(m)] + [(m.get('crumb', m['title']), SITE + route)]
+        crumbs = [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(trail)]
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': crumbs})
     if m.get('service'):
         s = dict(m['service'])
         s.setdefault('@type', 'Service')
         s.setdefault('provider', {'@id': SITE + '#business'})
-        s.setdefault('areaServed', [{'@type': 'City', 'name': a} for a in AREAS] + [{'@type': 'Country', 'name': 'Australia'}])
+        s.setdefault('areaServed', AREA_SERVED)
         s.setdefault('url', SITE + route)
         graph.append(s)
     if m.get('_faqs'):
@@ -384,17 +427,21 @@ def build_page(meta, body):
     R = rel(route)
     body = body.replace('{{R}}', R).replace('{{WA}}', wa_href()).replace('{{TEL}}', 'tel:' + PHONE_TEL)
     body = body.replace('{{PHONE}}', PHONE_DISPLAY).replace('{{EMAIL}}', EMAIL)
-    for tag, fn in (('{{XV}}', '_hero-exploded.svg'), ('{{MAP}}', '_map-australia.svg')):
+    for tag, fn in (('{{XV}}', '_hero-exploded.svg'), ('{{MAP}}', '_map-australia.svg'), ('{{MAP_ANZ}}', '_map-anz.svg'), ('{{MAP_NZ}}', '_map-nz.svg')):
         if tag in body:
             body = body.replace(tag, io.open(os.path.join(SRC, fn), encoding='utf-8').read())
     if route:
-        crumb = f'<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="{R}">Home</a></li><li aria-current="page">{esc(meta.get("crumb", meta["title"]))}</li></ol></div></nav>'
+        mid = ''.join(f'<li><a href="{R}{r}">{esc(n)}</a></li>' for n, r in parents(meta))
+        crumb = f'<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="{R}">Home</a></li>{mid}<li aria-current="page">{esc(meta.get("crumb", meta["title"]))}</li></ol></div></nav>'
         body = body.replace('{{CRUMBS}}', crumb)
     else:
         body = body.replace('{{CRUMBS}}', '')
     meta['_faqs'] = faqs_from(body)
     meta['_gallery'] = gallery_from(body) if meta.get('gallery') else []
-    return head(meta, route) + header(route) + body + footer(route, meta)
+    page = head(meta, route) + header(route) + body + footer(route, meta)
+    if meta.get('lang') == 'en-NZ':   # New Zealand visitors: the shell (header, drawer, footer, sticky bar) shows the number with +61
+        page = page.replace(PHONE_DISPLAY, PHONE_INTL)
+    return page
 
 
 def write(path, s):
@@ -446,7 +493,7 @@ def main():
         'icons': [{'src': 'img/logo/apple-touch-icon.png', 'sizes': '180x180', 'type': 'image/png'}]}, indent=2))
     write(os.path.join(ROOT, 'llms.txt'), f'''# Wyelee — Furniture Assembly & Installation
 
-> IKEA and flatpack furniture assembly service for homes and businesses in Adelaide, Sydney, Brisbane, Perth and across Australia. Customers send their order details or a photo and receive a quote within 24 hours. Phone/SMS {PHONE_DISPLAY}. Email {EMAIL}.
+> IKEA and flatpack furniture assembly service for homes and businesses in Adelaide, Sydney, Brisbane, Perth and across Australia, and IKEA furniture assembly (IKEA only) in Auckland, New Zealand. Customers send their order details or a photo and receive a quote within 24 hours. Phone/SMS {PHONE_DISPLAY} (from New Zealand: +61 432 470 313). Email {EMAIL}.
 
 ## Services
 - [Furniture Assembly]({SITE}furniture-assembly/): any flatpack furniture from IKEA, Fantastic Furniture, Officeworks, Bunnings, Harvey Norman, Amart and online stores — beds, wardrobes, desks, drawers, bookshelves, TV units, sofas, outdoor and office furniture.
@@ -454,11 +501,15 @@ def main():
 - [Disassembly Service]({SITE}disassembly-service/): careful dismantling for moves, fittings bagged and labelled per item, optional re-assembly.
 - [IKEA Kitchen Assembly]({SITE}ikea-kitchen-assembly/): assembly of IKEA METOD kitchen cabinets (carcasses, doors, drawers, hinges, legs, plinths). No plumbing, electrical or benchtop work.
 
+## Service areas
+- [All service areas]({SITE}{AREA_HUB}): where Wyelee assembles furniture and how to check your suburb or postcode.
+{chr(10).join(f"- [{n}]({SITE}{r}): {AREA_LLMS.get(r, '')}" for r, n, _, _c in AREA_PAGES)}
+
 ## Our work
 - [Our work]({SITE}our-work/): photos of real jobs by the Wyelee team, taken on the job — IKEA PAX wardrobes (lit interiors, six-door, walk-in, corner), an IKEA BESTÅ TV wall unit, IKEA HEMNES and MALM beds, storage beds with LED headboards, an IKEA MALM chest of drawers and an office meeting room. Filter by wardrobes, beds, storage & TV units or office.
 
 ## Get a quote
-- [Quote form]({SITE}quote/): suburb and postcode, brand (IKEA, Kmart and other stores), items (name, article number or link), condition, photos, preferred days — quote within 24 hours.
+- [Quote form]({SITE}quote/): suburb, postcode and city (Adelaide, Sydney, Brisbane, Perth, Melbourne, other Australian areas, or Auckland — IKEA only), brand (IKEA, Kmart and other stores), items (name, article number or link), condition, photos, preferred days — quote within 24 hours.
 - [Contact]({SITE}contact/)
 ''')
     print('OK', len(routes), 'páginas')

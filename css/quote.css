@@ -85,3 +85,6 @@ body.is-typing .wa-float { opacity: 0; pointer-events: none; }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) { .qs-rows dd { transition: none; } }
+/* Auckland is IKEA-only (js/quote.js): the other brand chips and the note toggle with the `hidden` attribute */
+.qform .choice[hidden], .qform .akl-note[hidden] { display: none; }
+.qform .akl-note { font-weight: 700; color: var(--green-text); }

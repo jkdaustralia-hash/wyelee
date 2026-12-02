@@ -53,6 +53,28 @@
   }
   form.addEventListener('change', function (e) { if (e.target.name === 'service') kitchenBrand(); });
 
+  /* ---------- Auckland (New Zealand) is IKEA-only: choosing it ticks IKEA, hides and unticks the other brand chips
+     and shows the note; any other city brings the chips back (IKEA stays ticked until the visitor changes it). Runs on
+     load too, because ?city=Auckland (from /service-areas/auckland/) preselects the city in js/site.js. ---------- */
+  var aklNote = form.querySelector('[data-akl-note]'), ikeaBox = form.querySelector('input[name="brand"][value="IKEA"]');
+  function aucklandBrand() {
+    if (!f.city || !ikeaBox) return;
+    var akl = f.city.value === 'Auckland', changed = false;
+    brands.forEach(function (b) {
+      if (b === ikeaBox) return;
+      if (akl && b.checked) { b.checked = false; changed = true; }
+      var lab = b.closest('label');
+      if (lab) lab.hidden = akl;
+    });
+    if (aklNote) aklNote.hidden = !akl;
+    if (akl && !ikeaBox.checked) { ikeaBox.checked = true; changed = true; }
+    if (changed) ikeaBox.dispatchEvent(new Event('change', { bubbles: true })); // "Other" field, validity (site.js), sheet
+  }
+  if (f.city) f.city.addEventListener('change', aucklandBrand);
+  // In Auckland IKEA is the only option, so it can't be unticked (the target listener runs before the fieldset ones)
+  if (ikeaBox) ikeaBox.addEventListener('change', function () { if (f.city && f.city.value === 'Auckland' && !ikeaBox.checked) ikeaBox.checked = true; });
+  aucklandBrand();
+
   /* ---------- live quote sheet (right rail) ---------- */
   var sheet = d.querySelector('[data-quote-sheet]');
   function picked(name) {

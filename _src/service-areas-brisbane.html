@@ -1,0 +1,248 @@
+<!--meta {
+  "route": "service-areas/brisbane/",
+  "title": "Furniture Assembly Brisbane | IKEA & Flatpack | Wyelee",
+  "description": "IKEA and flatpack furniture assembly at your Brisbane home or office: beds, wardrobes, drawers, desks, METOD kitchens. Send your suburb, get a quote in 24 hours.",
+  "og": "og-home.jpg",
+  "crumb": "Brisbane",
+  "parent": [["Service areas", "service-areas/"]],
+  "nav": "service-areas",
+  "css": ["css/areas.css"],
+  "service": {"name": "Furniture Assembly in Brisbane", "serviceType": "Flatpack furniture assembly", "description": "Assembly of IKEA and flatpack furniture from any brand at homes and offices in Brisbane, Queensland: furniture, wardrobes, disassembly for moves and IKEA METOD kitchen cabinets. Quote within 24 hours.", "areaServed": {"@type": "City", "name": "Brisbane", "containedInPlace": {"@type": "State", "name": "Queensland"}}}
+} -->
+{{CRUMBS}}
+<!-- ═══════════════ PAGE HERO — picker (city preset) + Fig. 1 map ═══════════════ -->
+<section class="page-hero">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Service area &middot; Queensland</p>
+      <h1>Furniture assembly in Brisbane</h1>
+      <p class="lead">IKEA and any flatpack brand, built at your home or office in Brisbane: beds, wardrobes, desks and more, assembled on your chosen day. Tell us your suburb and what&rsquo;s in the boxes and you&rsquo;ll have a quote within 24&nbsp;hours.</p>
+
+      <form class="picker" action="{{R}}quote/" method="get" aria-label="Start your Brisbane furniture assembly quote">
+        <input type="hidden" name="city" value="Brisbane">
+        <div>
+          <label class="plabel" for="pc"><b>1</b> Where in Brisbane?</label>
+          <input type="text" id="pc" name="pc" placeholder="Suburb or postcode, e.g. Paddington 4064" autocomplete="postal-code" inputmode="text">
+        </div>
+        <fieldset>
+          <legend class="plabel"><b>2</b> What&rsquo;s in the boxes?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="checkbox" name="item" value="Bed frame"><span><svg class="pict" aria-hidden="true"><use href="#p-bed"/></svg>Bed frame</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Wardrobe"><span><svg class="pict" aria-hidden="true"><use href="#p-wardrobe"/></svg>Wardrobe</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Desk or office furniture"><span><svg class="pict" aria-hidden="true"><use href="#p-desk"/></svg>Desk / office</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Bookshelf"><span><svg class="pict" aria-hidden="true"><use href="#p-bookshelf"/></svg>Bookshelf</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Chest of drawers"><span><svg class="pict" aria-hidden="true"><use href="#p-drawers"/></svg>Chest of drawers</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Sofa or sofa bed"><span><svg class="pict" aria-hidden="true"><use href="#p-sofa"/></svg>Sofa / sofa bed</span></label>
+            <label class="tile tile-text"><span class="sr-only">Something else</span><input type="text" name="other" placeholder="Something else? Type it here" autocomplete="off"></label>
+          </div>
+        </fieldset>
+        <div>
+          <p class="plabel"><b>3</b> That&rsquo;s it</p>
+          <button class="btn btn-primary btn-lg" type="submit" data-hero-cta>Get my quote in 24 hours <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="fine">No obligation. Photos and details come next &mdash; or text a photo of the box to <a href="sms:+61432470313">{{PHONE}}</a>.</p>
+      </form>
+    </div>
+
+    <div class="hero-fig">
+      <figure class="figure area-map map-focus" data-city="brisbane">
+        {{MAP}}
+        <figcaption><span class="fig">Fig. 1</span><span>Brisbane, Queensland. Send your suburb and postcode and we&rsquo;ll confirm within 24 hours.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES IN THIS CITY — contents ledger ═══════════════ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="split" style="align-items:end;margin-bottom:28px">
+      <div>
+        <p class="eyebrow">Contents</p>
+        <h2>What we build in Brisbane</h2>
+      </div>
+      <p class="lead" style="margin:0">Four services, one quote form. Pick the closest match &mdash; we&rsquo;ll sort out the rest.</p>
+    </div>
+    <ul class="parts ledger rv">
+      <li><a href="{{R}}furniture-assembly/">
+        <span class="num">01</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-bed"/></svg></span>
+        <span class="part-name">Furniture Assembly</span>
+        <p class="part-desc">Beds, desks, drawers, bookshelves, TV units and office furniture from IKEA and any other flatpack brand.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}wardrobe-assembly/">
+        <span class="num">02</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-wardrobe"/></svg></span>
+        <span class="part-name">Wardrobe Assembly</span>
+        <p class="part-desc">IKEA PAX, sliding-door, walk-in and free-standing wardrobes, built level and fixed to the wall.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}disassembly-service/">
+        <span class="num">03</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-drawers-tag"/></svg></span>
+        <span class="part-name">Disassembly Service</span>
+        <p class="part-desc">Moving house? Every fitting bagged and labelled per item, ready to go back together at the new place.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}ikea-kitchen-assembly/">
+        <span class="num">04</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-kitchen"/></svg></span>
+        <span class="part-name">IKEA Kitchen Assembly</span>
+        <p class="part-desc">IKEA METOD cabinets: carcasses, doors, drawers, hinges, legs and plinths. Basic cabinet assembly only.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ SITE NOTES — local facts with sources + Fig. 2 job photo ═══════════════ -->
+<section class="section bg-fog" id="site-notes">
+  <div class="wrap">
+    <p class="eyebrow">Site notes</p>
+    <h2 style="margin-bottom:28px">Good to know in Brisbane</h2>
+    <div class="notes-layout">
+      <ol class="site-notes rv">
+        <li>
+          <h3>Two IKEA stores, north and south</h3>
+          <p>Brisbane has two full IKEA stores: IKEA Logan, at 3539&ndash;3565 Pacific Highway, Slacks Creek, south of Brisbane, and IKEA North Lakes, on North Lakes Drive, North Lakes, north of Brisbane. IKEA also lists the Berrinba Collection Point, at 40 McPhee Drive, Berrinba. It&rsquo;s for collecting online orders, not a store. However the boxes get home, keep them sealed. We unpack them in the room where the furniture will stand, so no fittings get lost.</p>
+          <p class="src">Sources: <a href="https://www.ikea.com/au/en/stores/logan/" target="_blank" rel="noopener">IKEA &mdash; Logan store page</a> &middot; <a href="https://www.ikea.com/au/en/stores/north-lakes/" target="_blank" rel="noopener">IKEA &mdash; North Lakes store page</a> &middot; <a href="https://www.ikea.com/au/en/stores/berrinba-collection-point-pubdcd805f0/" target="_blank" rel="noopener">IKEA &mdash; Berrinba Collection Point</a></p>
+        </li>
+        <li>
+          <h3>Renting? Get permission in writing before anything goes into the wall</h3>
+          <p>The Queensland Government&rsquo;s furniture stability advice tells renters to ask the landlord or agent for permission, and get it in writing, before installing a furniture strap, angle brace or anchor to the wall. Under the Residential Tenancies Authority process, the request goes on Form&nbsp;23. The current process has been in force since 1&nbsp;May 2025.</p>
+          <p>The owner or manager must answer in writing within 28 days and must not act unreasonably in refusing. No written answer within 28 days means no permission: silence is not approval. They can approve with conditions &mdash; the RTA&rsquo;s example is professional installation. In a unit or townhouse complex, approval is also subject to the body corporate and its by-laws. When the written approval arrives, note any conditions in the quote form.</p>
+          <p class="src">Sources: <a href="https://www.qld.gov.au/law/your-rights/consumer-rights-complaints-and-scams/product-safety-for-consumers/safety-advice-and-warnings/around-the-home/furniture-stability" target="_blank" rel="noopener">Queensland Government &mdash; furniture stability</a> &middot; <a href="https://www.rta.qld.gov.au/Renting/During-a-tenancy/Living-in-the-property/Fixtures-and-structural-changes" target="_blank" rel="noopener">Residential Tenancies Authority &mdash; fixtures and structural changes</a></p>
+        </li>
+        <li>
+          <h3>Bought it somewhere else?</h3>
+          <p>Kmart, Bunnings, Fantastic Furniture, Officeworks, Amart, Harvey Norman, Temple &amp; Webster or an online store: it all goes through the same quote form, with the same 24-hour reply. Tick the brand, or tick &ldquo;Other&rdquo; and name the shop.</p>
+        </li>
+        <li>
+          <h3>Moving house in Brisbane?</h3>
+          <p>We can take your furniture apart at the old place, bag and label every fitting per item, and put it back together at the new one. See the <a href="{{R}}disassembly-service/">disassembly service</a>.</p>
+        </li>
+      </ol>
+      <figure class="figure">
+        <div class="photo-tall"><img src="{{R}}img/work/malm-6-drawer-open-m.jpg" srcset="{{R}}img/work/malm-6-drawer-open-m.jpg 640w, {{R}}img/work/malm-6-drawer-open.jpg 900w" sizes="(min-width: 960px) 320px, 90vw" width="900" height="1600" alt="White IKEA MALM six-drawer chest with all six drawers pulled open" loading="lazy" decoding="async"></div>
+        <figcaption><span class="fig">Fig. 2</span><span>From <a href="{{R}}our-work/#job-10">our work</a>: a MALM six-drawer chest, with every drawer pulled out to check the fit.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ YOUR NEXT 24 HOURS — step sheet ═══════════════ -->
+<section class="section" id="how-it-works">
+  <div class="wrap">
+    <div class="split" style="align-items:end;margin-bottom:28px">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Your next 24 hours</h2>
+      </div>
+      <p class="lead" style="margin:0">You send one message. We check it, quote it and build it on your chosen day.</p>
+    </div>
+    <div class="stepsheet rv">
+      <div class="brackets" aria-hidden="true">
+        <div class="bracket you">You</div>
+        <div class="bracket">Wyelee</div>
+      </div>
+      <div class="sheet">
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>1</b> Today</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-phone-box"/></svg>
+          <h3>Send your order or a photo</h3>
+          <p>A screenshot of your order is enough. Add your Brisbane suburb and postcode.</p>
+        </div>
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>2</b> Within 24 hours</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-quote-clock"/></svg>
+          <h3>You get your quote</h3>
+          <p>We check the items, quantities and access, then send you one clear price. No obligation.</p>
+        </div>
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>3</b> Your chosen day</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-level-key"/></svg>
+          <h3>We build it</h3>
+          <p>Assembled to the instructions, levelled, tall units anchored where required, packaging flattened.</p>
+        </div>
+      </div>
+      <div class="tape" aria-hidden="true">
+        <div class="rule"></div>
+        <div class="labels"><span>Today</span><span>Within 24 h</span><span>Your chosen day</span></div>
+      </div>
+      <p class="muted" style="margin:18px 0 0;max-width:60ch">Often same or next day, subject to availability. Pick your preferred days and times in the quote form.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="section bg-fog" id="faq">
+  <div class="wrap-narrow">
+    <p class="eyebrow">Troubleshooting</p>
+    <h2>Brisbane questions</h2>
+    <div class="faq" style="margin-top:24px">
+      <details class="faq-item">
+        <summary>Do you cover my part of Brisbane?</summary>
+        <div><p>We assemble at homes and offices across the Brisbane area. Add your suburb and postcode to the quote request and we&rsquo;ll confirm your area within 24 hours, along with your quote.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>I haven&rsquo;t ordered from IKEA yet. Can I get a quote first?</summary>
+        <div><p>Yes. Send a screenshot of your IKEA cart, the article numbers or the product links and we&rsquo;ll quote from that. The quote comes before you order, whether you shop at IKEA Logan, IKEA North Lakes or online.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>I&rsquo;m renting in Queensland. Can you anchor my furniture to the wall?</summary>
+        <div><p>Yes, once the owner or property manager has given permission in writing. In Queensland they have 28 days to answer in writing, and no answer is not approval. In a unit or townhouse complex, the body corporate and its by-laws apply too. Tick &ldquo;Wall anchoring&rdquo; in the quote form and, if you know it, add the wall type (plasterboard, brick or stud).</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Can you assemble an IKEA kitchen in Brisbane?</summary>
+        <div><p>Yes, as basic assembly of IKEA METOD cabinets: carcasses, doors, drawers, hinges, legs and plinths. Plumbing, electrical work, benchtop cutting and tiling aren&rsquo;t included. See <a href="{{R}}ikea-kitchen-assembly/">IKEA kitchen assembly</a>.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>How soon can you come?</summary>
+        <div><p>Often the same or next day, subject to availability. Tell us your preferred days and times in the quote form and we&rsquo;ll confirm them with your quote.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ OTHER SERVICE AREAS ═══════════════ -->
+<section class="section" id="other-areas">
+  <div class="wrap">
+    <p class="eyebrow">Index</p>
+    <h2 style="margin-bottom:28px">Other service areas</h2>
+    <ul class="areas-index cols-3 rv">
+      <li><a href="{{R}}service-areas/adelaide/"><span class="area-name">Adelaide</span><small>South Australia</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/sydney/"><span class="area-name">Sydney</span><small>New South Wales</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/perth/"><span class="area-name">Perth</span><small>Western Australia</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/across-australia/"><span class="area-name">Across Australia</span><small>Other cities and regional areas</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/auckland/"><span class="area-name">Auckland</span><small>New Zealand &middot; IKEA only</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/"><span class="area-name">All service areas</span><small>Map and postcode check</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA SLIP ═══════════════ -->
+<section class="section-tight" id="start">
+  <div class="wrap">
+    <div class="slip rv">
+      <svg class="scissors pict" aria-hidden="true"><use href="#p-scissors"/></svg>
+      <div class="grid">
+        <div>
+          <p class="eyebrow">Start here</p>
+          <h2>Get your Brisbane quote within 24 hours</h2>
+          <p>Tell us where and what. We&rsquo;ll check it and send your quote within 24 hours &mdash; the rest we sort out by phone or text.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="{{R}}quote/?city=Brisbane">Get my quote <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="sms:+61432470313"><svg class="ic" aria-hidden="true"><use href="#i-sms"/></svg> Text a photo to {{PHONE}}</a>
+          </div>
+        </div>
+        <ul class="rail">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="{{TEL}}">Call or text {{PHONE}}</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><a href="{{WA}}" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Sydney, Australia &middot; assemblers in Brisbane</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

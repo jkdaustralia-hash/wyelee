@@ -1,0 +1,254 @@
+<!--meta {
+  "route": "service-areas/auckland/",
+  "lang": "en-NZ",
+  "title": "IKEA Furniture Assembly Auckland, NZ | Wyelee",
+  "description": "IKEA furniture assembled at your Auckland home or office: PAX wardrobes, beds, desks, METOD kitchens. IKEA only. Send your suburb, get a quote in 24 hours.",
+  "og": "og-home.jpg",
+  "crumb": "Auckland",
+  "parent": [["Service areas", "service-areas/"]],
+  "nav": "service-areas",
+  "css": ["css/areas.css"],
+  "service": {"name": "IKEA Furniture Assembly in Auckland", "serviceType": "IKEA furniture assembly", "description": "Assembly of IKEA furniture only (no other brands) at homes and offices in Auckland, New Zealand: furniture, IKEA PAX wardrobes, disassembly for moves and IKEA METOD kitchen cabinets. Quote within 24 hours.", "areaServed": {"@type": "City", "name": "Auckland", "containedInPlace": {"@type": "Country", "name": "New Zealand"}}}
+} -->
+{{CRUMBS}}
+<!-- ═══════════════ PAGE HERO — picker (city preset) + Fig. 1 map ═══════════════ -->
+<section class="page-hero">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Service area &middot; New Zealand &middot; IKEA only</p>
+      <h1>IKEA furniture assembly in Auckland</h1>
+      <p class="lead">In Auckland we assemble IKEA furniture only, at your home or office, whether it comes from IKEA Sylvia Park, a Collection Point or IKEA delivery. Tell us your suburb and what&rsquo;s in the boxes and you&rsquo;ll have a quote within 24&nbsp;hours.</p>
+
+      <form class="picker" action="{{R}}quote/" method="get" aria-label="Start your Auckland IKEA assembly quote">
+        <input type="hidden" name="city" value="Auckland">
+        <div>
+          <label class="plabel" for="pc"><b>1</b> Where in Auckland?</label>
+          <input type="text" id="pc" name="pc" placeholder="Suburb or postcode, e.g. Ponsonby 1011" autocomplete="postal-code" inputmode="text">
+        </div>
+        <fieldset>
+          <legend class="plabel"><b>2</b> What&rsquo;s in the boxes?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="checkbox" name="item" value="Bed frame"><span><svg class="pict" aria-hidden="true"><use href="#p-bed"/></svg>Bed frame</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Wardrobe"><span><svg class="pict" aria-hidden="true"><use href="#p-wardrobe"/></svg>Wardrobe</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Desk or office furniture"><span><svg class="pict" aria-hidden="true"><use href="#p-desk"/></svg>Desk / office</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Bookshelf"><span><svg class="pict" aria-hidden="true"><use href="#p-bookshelf"/></svg>Bookshelf</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Chest of drawers"><span><svg class="pict" aria-hidden="true"><use href="#p-drawers"/></svg>Chest of drawers</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Sofa or sofa bed"><span><svg class="pict" aria-hidden="true"><use href="#p-sofa"/></svg>Sofa / sofa bed</span></label>
+            <label class="tile tile-text"><span class="sr-only">Another IKEA item</span><input type="text" name="other" placeholder="Another IKEA item? Type it here" autocomplete="off"></label>
+          </div>
+        </fieldset>
+        <div>
+          <p class="plabel"><b>3</b> That&rsquo;s it</p>
+          <button class="btn btn-primary btn-lg" type="submit" data-hero-cta>Get my quote in 24 hours <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="fine">No obligation. Photos and details come next &mdash; or send a photo of the box on <a href="{{WA}}" target="_blank" rel="noopener">WhatsApp</a> or by text to <a href="sms:+61432470313">+61&nbsp;432&nbsp;470&nbsp;313</a>.</p>
+      </form>
+    </div>
+
+    <div class="hero-fig">
+      <figure class="figure area-map map-focus" data-city="auckland">
+        {{MAP_NZ}}
+        <figcaption><span class="fig">Fig. 1</span><span>Auckland, New Zealand. Send your suburb and postcode and we&rsquo;ll confirm within 24 hours.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES IN THIS CITY — contents ledger ═══════════════ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="split" style="align-items:end;margin-bottom:28px">
+      <div>
+        <p class="eyebrow">Contents</p>
+        <h2>What we build in Auckland &mdash; IKEA only</h2>
+      </div>
+      <p class="lead" style="margin:0">Four services, one quote form. Pick the closest match &mdash; we&rsquo;ll sort out the rest.</p>
+    </div>
+    <ul class="parts ledger rv">
+      <li><a href="{{R}}furniture-assembly/">
+        <span class="num">01</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-bed"/></svg></span>
+        <span class="part-name">Furniture Assembly</span>
+        <p class="part-desc">IKEA beds, desks, drawers, bookshelves, TV units and office furniture.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}wardrobe-assembly/">
+        <span class="num">02</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-wardrobe"/></svg></span>
+        <span class="part-name">Wardrobe Assembly</span>
+        <p class="part-desc">IKEA PAX and other IKEA wardrobes, built level and fixed to the wall.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}disassembly-service/">
+        <span class="num">03</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-drawers-tag"/></svg></span>
+        <span class="part-name">Disassembly Service</span>
+        <p class="part-desc">Moving house? Your IKEA furniture taken apart, every fitting bagged and labelled per item, ready to go back together.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}ikea-kitchen-assembly/">
+        <span class="num">04</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-kitchen"/></svg></span>
+        <span class="part-name">IKEA Kitchen Assembly</span>
+        <p class="part-desc">IKEA METOD cabinets: carcasses, doors, drawers, hinges, legs and plinths. Basic cabinet assembly only.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ SITE NOTES — local facts with sources + Fig. 2 job photo ═══════════════ -->
+<section class="section bg-fog" id="site-notes">
+  <div class="wrap">
+    <p class="eyebrow">Site notes</p>
+    <h2 style="margin-bottom:28px">Good to know in Auckland</h2>
+    <div class="notes-layout">
+      <ol class="site-notes rv">
+        <li>
+          <h3>Shopping at IKEA Sylvia Park</h3>
+          <p>New Zealand&rsquo;s first and only IKEA store is IKEA Sylvia Park, at 10 Clemow Drive, Mount Wellington. It opened on 4&nbsp;December 2025. IKEA also has two Collection Points in Auckland, at Hobsonville and Favona, and delivers across New Zealand. However your order reaches you, keep the boxes closed until we arrive; we unpack them room by room, so every fitting stays with its piece.</p>
+          <p class="src">Sources: <a href="https://www.ikea.com/nz/en/stores/sylvia-park/" target="_blank" rel="noopener">IKEA New Zealand &mdash; Sylvia Park store</a> &middot; <a href="https://www.ikea.com/nz/en/stores/collection-points-pub11b1f2c0/" target="_blank" rel="noopener">IKEA New Zealand &mdash; Collection Points</a></p>
+        </li>
+        <li>
+          <h3>Renting? Ask in writing before anything goes into the wall</h3>
+          <p>Tenancy Services says tenants can ask to make minor changes to a rental. Its examples of a minor change include earthquake-proofing, such as securing a bookshelf to the wall. A landlord must not decline a minor change, but may set reasonable conditions; body corporate rules can be a reason to decline.</p>
+          <p>Ask in writing and wait for permission. The landlord must reply in writing within 21&nbsp;days. You pay for the change. At the end of the tenancy you remove it and return the property to substantially the same condition, unless the landlord agrees it can stay. Once you have the OK in writing, mention it in the quote form.</p>
+          <p class="src">Source: <a href="https://tenancy.govt.nz/maintenance-and-inspections/regular-maintenance/tenants-making-changes-to-the-property" target="_blank" rel="noopener">Tenancy Services &mdash; tenants making changes to the property</a></p>
+        </li>
+        <li>
+          <h3>Tall furniture and earthquakes</h3>
+          <p>The Natural Hazards Commission Toka T&#363; Ake advises securing tall or heavy furniture to the wall studs, using specialist straps or metal angle brackets and screws. Want a unit fixed to the wall? Tick &ldquo;Wall anchoring&rdquo; in the quote form add-ons and tell us the wall type if you know it.</p>
+          <p class="src">Source: <a href="https://www.naturalhazards.govt.nz/be-prepared/tenants/secure-tall-and-heavy-furniture/" target="_blank" rel="noopener">Natural Hazards Commission Toka T&#363; Ake &mdash; secure tall and heavy furniture</a></p>
+        </li>
+        <li>
+          <h3>IKEA only in Auckland</h3>
+          <p>In Auckland we assemble IKEA furniture only. If part of your order comes from another store, list just the IKEA items in the quote form: choose Auckland as your city and IKEA is ticked for you.</p>
+        </li>
+      </ol>
+      <figure class="figure">
+        <div class="photo-tall"><img src="{{R}}img/work/pax-walk-in-open-m.jpg" srcset="{{R}}img/work/pax-walk-in-open-m.jpg 640w, {{R}}img/work/pax-walk-in-open.jpg 900w" sizes="(min-width: 960px) 320px, 90vw" width="900" height="1600" alt="Four oak-effect IKEA PAX wardrobe frames without doors, with hanging rails, glass-front drawers and wire baskets" loading="lazy" decoding="async"></div>
+        <figcaption><span class="fig">Fig. 2</span><span>From <a href="{{R}}our-work/#job-04">our work</a>: four PAX frames built as an open walk-in wardrobe, without doors.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ YOUR NEXT 24 HOURS — step sheet ═══════════════ -->
+<section class="section" id="how-it-works">
+  <div class="wrap">
+    <div class="split" style="align-items:end;margin-bottom:28px">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Your next 24 hours</h2>
+      </div>
+      <p class="lead" style="margin:0">You send one message. We check it, quote it and build it on your chosen day.</p>
+    </div>
+    <div class="stepsheet rv">
+      <div class="brackets" aria-hidden="true">
+        <div class="bracket you">You</div>
+        <div class="bracket">Wyelee</div>
+      </div>
+      <div class="sheet">
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>1</b> Today</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-phone-box"/></svg>
+          <h3>Send your order or a photo</h3>
+          <p>A screenshot of your IKEA order is enough. Add your Auckland suburb and postcode.</p>
+        </div>
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>2</b> Within 24 hours</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-quote-clock"/></svg>
+          <h3>You get your quote</h3>
+          <p>We check the items, quantities and access, then send you one clear price. No obligation.</p>
+        </div>
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>3</b> Your chosen day</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-level-key"/></svg>
+          <h3>We build it</h3>
+          <p>Assembled to the instructions, levelled, tall units anchored where required, packaging flattened.</p>
+        </div>
+      </div>
+      <div class="tape" aria-hidden="true">
+        <div class="rule"></div>
+        <div class="labels"><span>Today</span><span>Within 24 h</span><span>Your chosen day</span></div>
+      </div>
+      <p class="muted" style="margin:18px 0 0;max-width:60ch">Often same or next day, subject to availability. Pick your preferred days and times in the quote form.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="section bg-fog" id="faq">
+  <div class="wrap-narrow">
+    <p class="eyebrow">Troubleshooting</p>
+    <h2>Auckland questions</h2>
+    <div class="faq" style="margin-top:24px">
+      <details class="faq-item">
+        <summary>Do you work across Auckland?</summary>
+        <div><p>Send your suburb and postcode with your quote request. Within 24 hours we&rsquo;ll confirm whether we can get to you, together with your quote.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you assemble other brands in Auckland?</summary>
+        <div><p>No. In Auckland we assemble IKEA furniture only. Send the IKEA items &mdash; article numbers, a screenshot of your cart or product links &mdash; and we&rsquo;ll quote within 24 hours.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Your number is Australian. How do I contact you from New Zealand?</summary>
+        <div><p>Drop the 0 and add +61: call or text +61&nbsp;432&nbsp;470&nbsp;313. From a New Zealand landline, dial 00&nbsp;61&nbsp;432&nbsp;470&nbsp;313. <a href="{{WA}}" target="_blank" rel="noopener">WhatsApp</a> works the same, on +61&nbsp;432&nbsp;470&nbsp;313. Or send everything through the <a href="{{R}}quote/?city=Auckland">quote form</a>.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Can you fix tall furniture to the wall for earthquakes?</summary>
+        <div><p>Yes, when we build them. New Zealand&rsquo;s Natural Hazards Commission Toka T&#363; Ake recommends fixing tall or heavy furniture into the wall studs with specialist straps or metal angle brackets. Tick &ldquo;Wall anchoring&rdquo; in the quote form add-ons and tell us the wall type if you know it. Renting? Get your landlord&rsquo;s OK in writing first.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>I&rsquo;m renting. Can you fix a bookcase to the wall?</summary>
+        <div><p>Yes, once your landlord has agreed in writing. Tenancy Services says to ask in writing and wait for permission; the landlord must reply in writing within 21&nbsp;days and can set reasonable conditions. Add the OK, and any conditions, in the quote form.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I get a quote before I buy from IKEA?</summary>
+        <div><p>Yes. A screenshot of your IKEA Sylvia Park or online cart, the article numbers or product links is all we need, and the quote arrives before you place the order.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ OTHER SERVICE AREAS ═══════════════ -->
+<section class="section" id="other-areas">
+  <div class="wrap">
+    <p class="eyebrow">Index</p>
+    <h2 style="margin-bottom:28px">Other service areas</h2>
+    <ul class="areas-index cols-3 rv">
+      <li><a href="{{R}}service-areas/adelaide/"><span class="area-name">Adelaide</span><small>South Australia</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/sydney/"><span class="area-name">Sydney</span><small>New South Wales</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/brisbane/"><span class="area-name">Brisbane</span><small>Queensland</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/perth/"><span class="area-name">Perth</span><small>Western Australia</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/across-australia/"><span class="area-name">Across Australia</span><small>Other cities and regional areas</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/"><span class="area-name">All service areas</span><small>Map and postcode check</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA SLIP ═══════════════ -->
+<section class="section-tight" id="start">
+  <div class="wrap">
+    <div class="slip rv">
+      <svg class="scissors pict" aria-hidden="true"><use href="#p-scissors"/></svg>
+      <div class="grid">
+        <div>
+          <p class="eyebrow">Start here</p>
+          <h2>Get your Auckland IKEA quote within 24 hours</h2>
+          <p>Tell us where and what. We&rsquo;ll check it and send your quote within 24 hours &mdash; the rest we sort out by phone, text or WhatsApp.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="{{R}}quote/?city=Auckland">Get my quote <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="{{WA}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp a photo</a>
+          </div>
+        </div>
+        <ul class="rail">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+61432470313">Call or text +61&nbsp;432&nbsp;470&nbsp;313</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><a href="{{WA}}" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Sydney, Australia &middot; Auckland, New Zealand</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

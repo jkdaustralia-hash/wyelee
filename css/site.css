@@ -725,3 +725,9 @@ noscript .note { margin-bottom: 12px; }
 .recent figcaption span:last-child { font-family: var(--font-display); font-weight: 800; color: var(--ink); line-height: 1.25; }
 @media (max-width: 559px) { .recent .figure { padding: 6px; } .recent figcaption { font-size: .85rem; } }
 .recent-more { margin: 24px 0 0; }
+
+/* ---------- service areas (header menu + map labels; the area pages add css/areas.css) ---------- */
+.nav .menu .menu-all { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.aus .lbl { display: none; }   /* city names only show on the service-area pages (css/areas.css) */
+.key strong a { text-decoration-color: var(--green); text-decoration-thickness: 2px; }
+.key strong a:hover { color: var(--green-text); }

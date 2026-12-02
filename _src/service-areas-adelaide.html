@@ -1,0 +1,248 @@
+<!--meta {
+  "route": "service-areas/adelaide/",
+  "title": "Furniture Assembly Adelaide | IKEA & Flatpack | Wyelee",
+  "description": "IKEA and flatpack furniture assembled at your Adelaide home or office: beds, PAX wardrobes, desks, METOD kitchens. Send your suburb, get a quote in 24 hours.",
+  "og": "og-home.jpg",
+  "crumb": "Adelaide",
+  "parent": [["Service areas", "service-areas/"]],
+  "nav": "service-areas",
+  "css": ["css/areas.css"],
+  "service": {"name": "Furniture Assembly in Adelaide", "serviceType": "Flatpack furniture assembly", "description": "Assembly of IKEA and flatpack furniture from any brand at homes and offices in Adelaide, South Australia: furniture, wardrobes, disassembly for moves and IKEA METOD kitchen cabinets. Quote within 24 hours.", "areaServed": {"@type": "City", "name": "Adelaide", "containedInPlace": {"@type": "State", "name": "South Australia"}}}
+} -->
+{{CRUMBS}}
+<!-- ═══════════════ PAGE HERO — picker (city preset) + Fig. 1 map ═══════════════ -->
+<section class="page-hero">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Service area &middot; South Australia</p>
+      <h1>Furniture assembly in Adelaide</h1>
+      <p class="lead">IKEA and any flatpack brand, built at your home or office in Adelaide. Tell us your suburb and what&rsquo;s in the boxes and you&rsquo;ll have a quote within 24&nbsp;hours.</p>
+
+      <form class="picker" action="{{R}}quote/" method="get" aria-label="Start your Adelaide furniture assembly quote">
+        <input type="hidden" name="city" value="Adelaide">
+        <div>
+          <label class="plabel" for="pc"><b>1</b> Where in Adelaide?</label>
+          <input type="text" id="pc" name="pc" placeholder="Suburb or postcode, e.g. Norwood 5067" autocomplete="postal-code" inputmode="text">
+        </div>
+        <fieldset>
+          <legend class="plabel"><b>2</b> What&rsquo;s in the boxes?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="checkbox" name="item" value="Bed frame"><span><svg class="pict" aria-hidden="true"><use href="#p-bed"/></svg>Bed frame</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Wardrobe"><span><svg class="pict" aria-hidden="true"><use href="#p-wardrobe"/></svg>Wardrobe</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Desk or office furniture"><span><svg class="pict" aria-hidden="true"><use href="#p-desk"/></svg>Desk / office</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Bookshelf"><span><svg class="pict" aria-hidden="true"><use href="#p-bookshelf"/></svg>Bookshelf</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Chest of drawers"><span><svg class="pict" aria-hidden="true"><use href="#p-drawers"/></svg>Chest of drawers</span></label>
+            <label class="tile"><input type="checkbox" name="item" value="Sofa or sofa bed"><span><svg class="pict" aria-hidden="true"><use href="#p-sofa"/></svg>Sofa / sofa bed</span></label>
+            <label class="tile tile-text"><span class="sr-only">Something else</span><input type="text" name="other" placeholder="Something else? Type it here" autocomplete="off"></label>
+          </div>
+        </fieldset>
+        <div>
+          <p class="plabel"><b>3</b> That&rsquo;s it</p>
+          <button class="btn btn-primary btn-lg" type="submit" data-hero-cta>Get my quote in 24 hours <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="fine">No obligation. Photos and details come next &mdash; or text a photo of the box to <a href="sms:+61432470313">{{PHONE}}</a>.</p>
+      </form>
+    </div>
+
+    <div class="hero-fig">
+      <figure class="figure area-map map-focus" data-city="adelaide">
+        {{MAP}}
+        <figcaption><span class="fig">Fig. 1</span><span>Adelaide, South Australia. Send your suburb and postcode and we&rsquo;ll confirm within 24 hours.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES IN THIS CITY — contents ledger ═══════════════ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="split" style="align-items:end;margin-bottom:28px">
+      <div>
+        <p class="eyebrow">Contents</p>
+        <h2>What we build in Adelaide</h2>
+      </div>
+      <p class="lead" style="margin:0">Four services, one quote form. Pick the closest match &mdash; we&rsquo;ll sort out the rest.</p>
+    </div>
+    <ul class="parts ledger rv">
+      <li><a href="{{R}}furniture-assembly/">
+        <span class="num">01</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-bed"/></svg></span>
+        <span class="part-name">Furniture Assembly</span>
+        <p class="part-desc">Beds, desks, drawers, bookshelves, TV units and office furniture from IKEA and any other flatpack brand.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}wardrobe-assembly/">
+        <span class="num">02</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-wardrobe"/></svg></span>
+        <span class="part-name">Wardrobe Assembly</span>
+        <p class="part-desc">IKEA PAX, sliding-door, walk-in and free-standing wardrobes, built level and fixed to the wall.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}disassembly-service/">
+        <span class="num">03</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-drawers-tag"/></svg></span>
+        <span class="part-name">Disassembly Service</span>
+        <p class="part-desc">Moving house? Every fitting bagged and labelled per item, ready to go back together at the new place.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="{{R}}ikea-kitchen-assembly/">
+        <span class="num">04</span>
+        <span class="pict-wrap pict"><svg class="pict" aria-hidden="true"><use href="#p-kitchen"/></svg></span>
+        <span class="part-name">IKEA Kitchen Assembly</span>
+        <p class="part-desc">IKEA METOD cabinets: carcasses, doors, drawers, hinges, legs and plinths. Basic cabinet assembly only.</p>
+        <span class="part-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ SITE NOTES — local facts with sources + Fig. 2 job photo ═══════════════ -->
+<section class="section bg-fog" id="site-notes">
+  <div class="wrap">
+    <p class="eyebrow">Site notes</p>
+    <h2 style="margin-bottom:28px">Good to know in Adelaide</h2>
+    <div class="notes-layout">
+      <ol class="site-notes rv">
+        <li>
+          <h3>Shopping at IKEA Adelaide</h3>
+          <p>South Australia&rsquo;s only full IKEA store is IKEA Adelaide, at 397 Sir Donald Bradman Drive, Adelaide Airport. Collected it there or had it delivered? Leave the boxes sealed. We open them in the room the furniture is going into, so no fittings go missing on the way.</p>
+          <p class="src">Source: <a href="https://www.ikea.com/au/en/stores/adelaide/" target="_blank" rel="noopener">IKEA &mdash; Adelaide store page</a></p>
+        </li>
+        <li>
+          <h3>Renting? Get the OK before anything goes into the wall</h3>
+          <p>In South Australia, fixing a wardrobe or bookcase to the wall is an alteration. Under the Residential Tenancies Act&nbsp;1995 you need the landlord&rsquo;s written consent first. Since 1&nbsp;July 2024 a landlord can&rsquo;t unreasonably refuse a minor alteration, but the law doesn&rsquo;t name furniture anchors and the landlord can still refuse on set grounds.</p>
+          <p>Consumer and Business Services suggests your request describes the work and how the wall will be restored. Unless you agree otherwise, you pay for the change and put the wall back when you leave. Once you have the OK in writing, mention it in the quote form.</p>
+          <p class="src">Source: <a href="https://cbs.sa.gov.au/sections/renting/renting/modifications-and-minimum-standards" target="_blank" rel="noopener">Consumer and Business Services SA &mdash; modifications and minimum standards</a></p>
+        </li>
+        <li>
+          <h3>Not from IKEA?</h3>
+          <p>Kmart, Bunnings, Fantastic Furniture, Officeworks, Amart, Harvey Norman, Temple &amp; Webster or an online store: same quote form, same 24&nbsp;hours. Tick the brand, or &ldquo;Other&rdquo; for an online store.</p>
+        </li>
+        <li>
+          <h3>Moving house?</h3>
+          <p>We can dismantle at the old place, bag and label every fitting per item, and rebuild at the new one. See the <a href="{{R}}disassembly-service/">disassembly service</a>.</p>
+        </li>
+      </ol>
+      <figure class="figure">
+        <div class="photo-tall"><img src="{{R}}img/work/pax-6-door-open-m.jpg" srcset="{{R}}img/work/pax-6-door-open-m.jpg 640w, {{R}}img/work/pax-6-door-open.jpg 900w" sizes="(min-width: 960px) 320px, 90vw" width="900" height="1600" alt="Six-door IKEA PAX wardrobe with its doors open, showing hanging rails, drawers and shoe shelves" loading="lazy" decoding="async"></div>
+        <figcaption><span class="fig">Fig. 2</span><span>From <a href="{{R}}our-work/#job-02">our work</a>: a six-door PAX wardrobe, built and checked door by door.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ YOUR NEXT 24 HOURS — step sheet ═══════════════ -->
+<section class="section" id="how-it-works">
+  <div class="wrap">
+    <div class="split" style="align-items:end;margin-bottom:28px">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Your next 24 hours</h2>
+      </div>
+      <p class="lead" style="margin:0">You send one message. We check it, quote it and build it on your chosen day.</p>
+    </div>
+    <div class="stepsheet rv">
+      <div class="brackets" aria-hidden="true">
+        <div class="bracket you">You</div>
+        <div class="bracket">Wyelee</div>
+      </div>
+      <div class="sheet">
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>1</b> Today</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-phone-box"/></svg>
+          <h3>Send your order or a photo</h3>
+          <p>A screenshot of your order is enough. Add your Adelaide suburb and postcode.</p>
+        </div>
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>2</b> Within 24 hours</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-quote-clock"/></svg>
+          <h3>You get your quote</h3>
+          <p>We check the items, quantities and access, then send you one clear price. No obligation.</p>
+        </div>
+        <div class="sheet-panel">
+          <p class="frame-tag"><b>3</b> Your chosen day</p>
+          <svg class="pict" aria-hidden="true"><use href="#p-level-key"/></svg>
+          <h3>We build it</h3>
+          <p>Assembled to the instructions, levelled, tall units anchored where required, packaging flattened.</p>
+        </div>
+      </div>
+      <div class="tape" aria-hidden="true">
+        <div class="rule"></div>
+        <div class="labels"><span>Today</span><span>Within 24 h</span><span>Your chosen day</span></div>
+      </div>
+      <p class="muted" style="margin:18px 0 0;max-width:60ch">Often same or next day, subject to availability. Pick your preferred days and times in the quote form.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="section bg-fog" id="faq">
+  <div class="wrap-narrow">
+    <p class="eyebrow">Troubleshooting</p>
+    <h2>Adelaide questions</h2>
+    <div class="faq" style="margin-top:24px">
+      <details class="faq-item">
+        <summary>Which parts of Adelaide do you cover?</summary>
+        <div><p>Homes and offices across the Adelaide metro area. Send your suburb and postcode with your quote request and we&rsquo;ll confirm it within 24 hours, together with your quote.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>I haven&rsquo;t bought it yet. Can I get a quote first?</summary>
+        <div><p>Yes. A screenshot of your IKEA cart, a list of article numbers or links to the products is enough for us to quote. You&rsquo;ll know the assembly cost before you buy.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>I&rsquo;m renting. Can you fix my wardrobe to the wall?</summary>
+        <div><p>Yes, once your landlord has given written consent. South Australian tenancy law treats fixing furniture to a wall as an alteration that needs it. If you know the wall type (plasterboard, brick or stud), add it in the quote form.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you assemble IKEA kitchens in Adelaide?</summary>
+        <div><p>Yes, IKEA METOD cabinets: carcasses, doors, drawers, hinges, legs and plinths. It&rsquo;s basic cabinet assembly only &mdash; no plumbing, electrical, benchtop cutting or tiling. See <a href="{{R}}ikea-kitchen-assembly/">IKEA kitchen assembly</a>.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>How soon can you come?</summary>
+        <div><p>Often the same or next day, subject to availability. Tell us your preferred days and times in the quote form and we&rsquo;ll confirm them with your quote.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ OTHER SERVICE AREAS ═══════════════ -->
+<section class="section" id="other-areas">
+  <div class="wrap">
+    <p class="eyebrow">Index</p>
+    <h2 style="margin-bottom:28px">Other service areas</h2>
+    <ul class="areas-index cols-3 rv">
+      <li><a href="{{R}}service-areas/sydney/"><span class="area-name">Sydney</span><small>New South Wales</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/brisbane/"><span class="area-name">Brisbane</span><small>Queensland</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/perth/"><span class="area-name">Perth</span><small>Western Australia</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/across-australia/"><span class="area-name">Across Australia</span><small>Other cities and regional areas</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/auckland/"><span class="area-name">Auckland</span><small>New Zealand &middot; IKEA only</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{R}}service-areas/"><span class="area-name">All service areas</span><small>Map and postcode check</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA SLIP ═══════════════ -->
+<section class="section-tight" id="start">
+  <div class="wrap">
+    <div class="slip rv">
+      <svg class="scissors pict" aria-hidden="true"><use href="#p-scissors"/></svg>
+      <div class="grid">
+        <div>
+          <p class="eyebrow">Start here</p>
+          <h2>Get your Adelaide quote within 24 hours</h2>
+          <p>Tell us where and what. We&rsquo;ll check it and send your quote within 24 hours &mdash; the rest we sort out by phone or text.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="{{R}}quote/?city=Adelaide">Get my quote <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="sms:+61432470313"><svg class="ic" aria-hidden="true"><use href="#i-sms"/></svg> Text a photo to {{PHONE}}</a>
+          </div>
+        </div>
+        <ul class="rail">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="{{TEL}}">Call or text {{PHONE}}</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><a href="{{WA}}" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Sydney, Australia &middot; assemblers in Adelaide</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
